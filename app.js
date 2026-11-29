@@ -68,6 +68,25 @@ function render() {
     ul.innerHTML = "";
     let list = data[name].slice();
 
+    // Count badge in the heading, e.g. "2/5"
+    const h2 = panel.querySelector("h2");
+    let badge = h2.querySelector(".count");
+    if (!badge) { badge = document.createElement("span"); badge.className = "count"; h2.appendChild(badge); }
+    const doneN = list.filter(x => x.done).length;
+    badge.textContent = list.length ? doneN + "/" + list.length + " done" : "";
+
+    // Today's tasks & habits: progress bar + a little reward when everything is checked
+    if (name === "today") {
+      let bar = panel.querySelector(".day-progress");
+      if (!bar) { bar = document.createElement("div"); bar.className = "day-progress"; bar.innerHTML = "<i></i>"; ul.before(bar); }
+      bar.querySelector("i").style.width = list.length ? (doneN / list.length * 100) + "%" : "0";
+      let cheer = panel.querySelector(".all-done");
+      if (list.length && doneN === list.length) {
+        if (!cheer) { cheer = document.createElement("p"); cheer.className = "all-done"; ul.before(cheer); }
+        cheer.textContent = "Everything done today. Nice work!";
+      } else if (cheer) cheer.remove();
+    }
+
     // Assignments and goals: unfinished first, then by date
     if (name === "assignments" || name === "goals") {
       list.sort((a, b) => (a.done - b.done) || (a.due || "9999").localeCompare(b.due || "9999"));

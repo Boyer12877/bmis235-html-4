@@ -83,3 +83,52 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; display: flex
 .tool-list li { margin: 6px 0; }
 .tool-list a { color: var(--accent); font-weight: 600; }
 .did-it-work { border-left: 5px solid var(--good); }
+
+/* ===== Change from classmate feedback (Tre): "everything is the same color" ===== */
+/* Each section gets its own color */
+.panel[data-list="assignments"] { --c: #2563eb; --c-soft: #dbeafe; }
+.panel[data-list="today"]       { --c: #059669; --c-soft: #d1fae5; }
+.panel[data-list="reading"]     { --c: #d97706; --c-soft: #fef3c7; }
+.panel[data-list="goals"]       { --c: #7c3aed; --c-soft: #ede9fe; }
+@media (prefers-color-scheme: dark) {
+  .panel[data-list="assignments"] { --c: #60a5fa; --c-soft: #1e2a44; }
+  .panel[data-list="today"]       { --c: #34d399; --c-soft: #15302a; }
+  .panel[data-list="reading"]     { --c: #fbbf24; --c-soft: #33280f; }
+  .panel[data-list="goals"]       { --c: #a78bfa; --c-soft: #2a2245; }
+}
+.panel { border-top: 5px solid var(--c); }
+.panel h2 { color: var(--c); display: flex; align-items: center; gap: 8px; }
+.panel h2 .count { margin-left: auto; font-size: .78rem; font-weight: 600; color: var(--c); background: var(--c-soft); padding: 2px 10px; border-radius: 999px; }
+.panel .add-form button { background: var(--c); }
+.panel .add-form input:focus { outline: 2px solid var(--c); outline-offset: -1px; border-color: transparent; }
+.panel .items li:not(.empty):hover { background: var(--c-soft); border-radius: 8px; }
+
+/* Round checkboxes that fill in and pop when checked */
+.items input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 22px; height: 22px; margin: 0; border: 2px solid var(--c); border-radius: 50%;
+  background: transparent; cursor: pointer; display: grid; place-content: center;
+  transition: background .15s, transform .15s;
+}
+.items input[type="checkbox"]::after {
+  content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0); margin-top: -2px; transition: transform .15s;
+}
+.items input[type="checkbox"]:checked { background: var(--c); animation: pop .3s ease-out; }
+.items input[type="checkbox"]:checked::after { transform: rotate(45deg) scale(1); }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.items li.done { opacity: .6; }
+
+/* Progress bar for today's tasks & habits */
+.day-progress { height: 8px; border-radius: 999px; background: var(--c-soft); overflow: hidden; margin: -4px 0 10px; }
+.day-progress i { display: block; height: 100%; width: 0; background: var(--c); transition: width .4s; }
+.all-done { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--c-soft); color: var(--c); font-weight: 600; text-align: center; }
+
+/* Problem, numbers and tools get matching color touches */
+.measures { border-top: 5px solid var(--accent); }
+.rating button[data-r="1"].on { background: #dc2626; border-color: #dc2626; }
+.rating button[data-r="2"].on { background: #ea580c; border-color: #ea580c; }
+.rating button[data-r="3"].on { background: #ca8a04; border-color: #ca8a04; }
+.rating button[data-r="4"].on { background: #16a34a; border-color: #16a34a; }
+.rating button[data-r="5"].on { background: #059669; border-color: #059669; }
+.spark span { background: #059669; }
