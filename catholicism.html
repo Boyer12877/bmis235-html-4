@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REIL 228 Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --panel:#fffdf9; --ink:#2a2420; --muted:#6f655c; --line:#e6ddd0;
+  --accent:#7a2e2e; --accent-soft:#f3e4e1; --gold:#b8892b; --gold-soft:#f7ecd6;
+  --good:#2f6b46; --good-soft:#e2f0e6; --bad:#a23a2a; --bad-soft:#f8e3df;
+  --shadow:0 1px 2px rgba(60,40,20,.06),0 4px 16px rgba(60,40,20,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1a1714; --panel:#24201c; --ink:#efe8de; --muted:#a99e91; --line:#3a332c;
+  --accent:#e08a7a; --accent-soft:#3a2723; --gold:#e0b45a; --gold-soft:#3a3020;
+  --good:#7fc897; --good-soft:#1f3326; --bad:#f0907e; --bad-soft:#3d2420;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.25;margin:0 0 .5em}
+button{font:inherit;cursor:pointer}
+header{padding:22px 20px 0;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:1.7rem;margin:0}
+.brand .sub{color:var(--muted);font-size:.92rem}
+.progress-wrap{margin:14px 0 4px;display:flex;align-items:center;gap:12px;font-size:.85rem;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:0;transition:width .4s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1080px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:8px 14px;border-radius:99px;font-weight:500;font-size:.93rem}
+nav a.on{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){nav a.on{color:#1a1714}}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 80px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--gold-soft);color:var(--gold)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#1a1714}}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+@media (prefers-color-scheme:dark){.btn.good,.btn.bad{color:#1a1714}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flag{font-weight:700;color:var(--gold)}
+select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+select{max-width:100%;min-width:0}label{max-width:100%;display:inline-flex;gap:6px;align-items:center}
+.bb-top>.row{max-width:100%}.bb-top>.row select{flex:1}
+.bb-wrap>*{min-width:0}
+textarea{width:100%;min-height:200px;resize:vertical;line-height:1.55}
+/* home / plan */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.how li{margin:.35em 0}
+.day h3{font-size:1.15rem;margin-top:6px}
+.blk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.blk input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+.blk .t{min-width:132px;font-weight:600;font-size:.88rem;color:var(--accent)}
+.blk.done .d{text-decoration:line-through;color:var(--muted)}
+.exam{border-left:4px solid var(--gold)}
+/* learn */
+.learn{display:grid;grid-template-columns:260px 1fr;gap:18px}
+@media(max-width:780px){.learn{grid-template-columns:1fr}}
+.ulist{display:flex;flex-direction:column;gap:6px}
+.ulist button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.ulist button.on{border-color:var(--accent);background:var(--accent-soft)}
+.ulist .n{font-family:Fraunces,serif;font-weight:700;color:var(--accent);min-width:22px}
+.ulist .ck{margin-left:auto;color:var(--good);font-weight:700}
+.ulist small{display:block;color:var(--muted);font-size:.75rem}
+.lesson h2{font-size:1.6rem}
+.big{background:var(--gold-soft);border-radius:12px;padding:14px 16px;margin:12px 0 18px;font-weight:500}
+.sec{margin:22px 0}
+.sec h3{font-size:1.12rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sec ul{padding-left:20px;margin:8px 0}
+.sec li{margin:.5em 0}
+.hook{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin:20px 0}
+.hook b{color:var(--accent)}
+/* mcq */
+.q{font-weight:600;font-size:1.05rem;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.why{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.93rem}
+.qc{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+/* flashcards */
+.fc-stage{perspective:1200px;margin:16px auto;max-width:620px}
+.fc{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--panel)}
+.fc .back{transform:rotateY(180deg);background:var(--accent-soft)}
+.fc .face .txt{font-size:1.2rem;font-weight:500}
+.fc .front .txt{font-family:Fraunces,serif;font-size:1.4rem}
+.fc .tag{position:absolute;top:12px;left:16px;font-size:.75rem;color:var(--muted)}
+.fc .hint{position:absolute;bottom:12px;font-size:.78rem;color:var(--muted)}
+.stats{display:flex;gap:16px;justify-content:center;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
+.stats b{color:var(--ink)}
+/* free response */
+.rubric{list-style:none;padding:0;margin:10px 0}
+.rubric li{padding:7px 10px;border-radius:8px;margin:5px 0;display:flex;gap:10px;align-items:center}
+.rubric li.hit{background:var(--good-soft)}
+.rubric li.miss{background:var(--bad-soft)}
+.model{background:var(--bg);padding:14px 16px;border-radius:12px;border-left:4px solid var(--good)}
+.score-big{font-family:Fraunces,serif;font-size:2.4rem;color:var(--accent)}
+/* cheat */
+.cheat{columns:2 340px;column-gap:18px}
+.cheat .cs{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.cheat h3{font-size:1rem;color:var(--accent);margin-bottom:6px}
+.cheat ul{margin:0;padding-left:18px;font-size:.9rem}
+.cheat li{margin:.25em 0}
+table.mini{width:100%;border-collapse:collapse;font-size:.86rem}
+table.mini td,table.mini th{border-top:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.kbd{font-size:.75rem;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+
+/* ===== Block Blast ===== */
+#v-blast{--cs:44px;--board:#262c48;--cellbg:#323a5e}
+.bb-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.bb-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.bb-hud div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.bb-hud span{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.bb-hud b{font-family:Fraunces,serif;font-size:1.4rem;line-height:1.2}
+.bb-hud em{font-style:normal;font-size:.75rem;font-weight:700;color:var(--gold)}
+.bb-wrap{display:grid;grid-template-columns:minmax(280px,1fr) auto;gap:18px;align-items:start}
+@media(max-width:860px){.bb-wrap{grid-template-columns:minmax(0,1fr)}#v-blast{--cs:min(44px,calc((100vw - 72px)/8))}.bb-slot{width:calc(var(--cs)*2.7);height:calc(var(--cs)*2.4)}.bb-top .muted{display:none}.bb-hud div{padding:6px 8px}.bb-hud b{font-size:1.15rem}.bb-q{min-height:0}.bb-q .pr{font-size:1.1rem}}
+.bb-q{min-height:200px}
+.bb-q .pr{font-family:Fraunces,serif;font-size:1.25rem;margin:6px 0 14px;line-height:1.35}
+.bb-q .opt{font-size:.93rem;line-height:1.4}
+.bb-q .opt .k{display:inline-block;min-width:20px;font-weight:700;color:var(--muted)}
+.bb-q .fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.92rem}
+.bb-q .fb.ok{background:var(--good-soft)}
+.bb-q .fb.no{background:var(--bad-soft)}
+.bb-play{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bb-board-wrap{position:relative}
+.bb-board{display:grid;grid-template-columns:repeat(8,var(--cs));grid-template-rows:repeat(8,var(--cs));gap:3px;padding:8px;background:var(--board);border-radius:14px;box-shadow:var(--shadow);touch-action:none;user-select:none}
+.bb-cell{background:var(--cellbg);border-radius:6px;position:relative;transition:background .12s}
+.bb-cell.f,.bb-blk{border-radius:6px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.28)}
+.bb-cell.ghost{background:rgba(255,255,255,.28)!important;box-shadow:none}
+.bb-cell.ghost.line{background:rgba(255,224,120,.55)!important}
+.bb-cell.clr{animation:bbclr .32s ease-out forwards}
+@keyframes bbclr{0%{transform:scale(1);filter:brightness(1.8)}100%{transform:scale(.2);opacity:0}}
+.bb-cell.drop{animation:bbdrop .35s ease-out}
+@keyframes bbdrop{0%{transform:translateY(-30px) scale(1.3);opacity:0}100%{transform:none;opacity:1}}
+.bb-cell.place{animation:bbplace .18s ease-out}
+@keyframes bbplace{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.bb-tray{display:flex;gap:10px;justify-content:center;min-height:calc(var(--cs)*2.6);align-items:center;width:100%}
+.bb-slot{width:calc(var(--cs)*3);height:calc(var(--cs)*2.6);border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;position:relative}
+.bb-slot.sel{border-color:var(--gold);border-style:solid;background:var(--gold-soft)}
+.bb-slot.nofit .bb-piece{opacity:.35}
+.bb-slot.empty{cursor:default}
+.bb-slot.empty::after{content:"?";font-family:Fraunces,serif;color:var(--line);font-size:1.6rem}
+.bb-slot.new{animation:bbnew .4s ease-out}
+@keyframes bbnew{0%{transform:scale(.5) rotate(-8deg)}70%{transform:scale(1.08)}100%{transform:none}}
+.bb-piece{display:grid;gap:2px;pointer-events:none}
+.bb-blk{width:calc(var(--cs)*.5);height:calc(var(--cs)*.5);border-radius:4px}
+.bb-float{position:fixed;z-index:50;pointer-events:none;display:grid;gap:3px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.bb-float .bb-blk{width:var(--cs);height:var(--cs);border-radius:6px}
+.bb-pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none;font-family:Fraunces,serif;font-weight:700;font-size:1.9rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;white-space:nowrap}
+.bb-pop.show{animation:bbpop 1s ease-out}
+@keyframes bbpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
+.bb-over{position:absolute;inset:0;background:rgba(20,18,30,.86);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:6px}
+.bb-over h3{font-size:1.6rem;margin:0;color:#fff}
+.bb-tip{font-size:.82rem;text-align:center;max-width:380px}
+
+</style>
+</head>
+<body>
+<!-- Site menu (same on every page) -->
+<div id="site-menu" style="display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;background:#111827;border-bottom:1px solid #1f2937;position:relative;z-index:100"><a href="index.html" style="text-decoration:none;padding:5px 12px;border-radius:999px;font:500 14px/1.4 system-ui,sans-serif;color:#cbd5e1">Dashboard</a><a href="catholicism.html" style="text-decoration:none;padding:5px 12px;border-radius:999px;font:500 14px/1.4 system-ui,sans-serif;background:#002967;color:#fff">Catholicism (REIL 228)</a><a href="econ.html" style="text-decoration:none;padding:5px 12px;border-radius:999px;font:500 14px/1.4 system-ui,sans-serif;color:#cbd5e1">Econ: Macro Exam 3</a><a href="biology.html" style="text-decoration:none;padding:5px 12px;border-radius:999px;font:500 14px/1.4 system-ui,sans-serif;color:#cbd5e1">Bio 104: Exam 2</a></div>
+
+<header>
+  <div class="brand"><h1>REIL 228 Study Hub</h1><span class="sub">Catholicism · class notes Sept 1 – Oct 20</span></div>
+  <div class="progress-wrap"><span id="progLabel">0 of 10 units learned</span><div class="bar"><i id="progBar"></i></div></div>
+</header>
+<nav><div class="inner">
+  <a href="#plan" data-v="plan">48-hr Plan</a>
+  <a href="#learn" data-v="learn">Learn</a>
+  <a href="#blast" data-v="blast">🧱 Block Blast</a>
+  <a href="#quiz" data-v="quiz">Multiple Choice</a>
+  <a href="#write" data-v="write">Free Response</a>
+  <a href="#cheat" data-v="cheat">Cheat Sheet</a>
+</div></nav>
+<main>
+
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <div class="grid2">
+    <div class="card">
+      <h2>How to use this in 48 hours</h2>
+      <ol class="how">
+        <li><b>Learn first.</b> Go unit by unit in <i>Learn</i>. Each unit takes 15–35 minutes and ends with a quick check.</li>
+        <li><b>Lock it in with Block Blast.</b> Every right answer earns a block to place; wrong answers drop junk on your board and the card comes back until you get it.</li>
+        <li><b>Test yourself with Multiple Choice.</b> Read every explanation, especially for the ones you got right by guessing.</li>
+        <li><b>Practice writing.</b> Your exam has short answers and essays, so write answers in <i>Free Response</i> and check them against the key points.</li>
+        <li><b>Right before the test:</b> Cheat Sheet only.</li>
+      </ol>
+      <p class="muted" style="font-size:.88rem">Your checkmarks and flashcard progress are saved in this browser.</p>
+    </div>
+    <div class="card exam">
+      <h2>What the exam looks like</h2>
+      <p>From the Sept 22 notes on the last test:</p>
+      <ul>
+        <li><b>Part 1, Short answers.</b> Professor's example: <i>"What are Rites?"</i></li>
+        <li><b>Part 2, Two essay questions.</b> These are broad. <b>More writing and elaboration means more points.</b> Past essay topics: <i>Revelation</i>; <i>Catholicism / Protestant / Christianity</i>.</li>
+        <li>Flagged in notes as likely: <i>Chronos vs. Kairos</i>; <i>Faith / Belief / Religion</i> (marked "Exam Material").</li>
+      </ul>
+      <p class="muted" style="font-size:.88rem">If this test only covers material since the last exam, spend most of your time on <b>Units 7–10</b> (Plato → Heresies).</p>
+    </div>
+  </div>
+  <h2 style="margin-top:26px">Your 48-hour schedule</h2>
+  <div id="planList" class="grid2"></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn">
+  <div class="learn">
+    <div class="ulist" id="ulist"></div>
+    <div class="card lesson" id="lesson"></div>
+  </div>
+</section>
+
+<!-- BLOCK BLAST VIEW -->
+<section class="view" id="v-blast">
+  <div class="bb-top">
+    <div>
+      <h2 style="margin:0">Block Blast</h2>
+      <div class="muted" style="font-size:.88rem">Answer right → earn a block. Fill rows or columns to blast them. Answer wrong → a junk block drops onto the board.</div>
+    </div>
+    <div class="row">
+      <select id="bbUnit"></select>
+      <a href="#flashcards" class="muted" style="font-size:.82rem">classic cards</a>
+    </div>
+  </div>
+  <div class="bb-hud">
+    <div><span>Score</span><b id="bbScore">0</b></div>
+    <div><span>Best</span><b id="bbBest">0</b></div>
+    <div><span>Streak</span><b id="bbStreak">0</b><em id="bbMult"></em></div>
+    <div><span>Mastered</span><b id="bbMast">0</b></div>
+  </div>
+  <div class="bb-wrap">
+    <div class="bb-q card" id="bbQ"></div>
+    <div class="bb-play">
+      <div class="bb-board-wrap">
+        <div class="bb-board" id="bbBoard"></div>
+        <div class="bb-pop" id="bbPop"></div>
+        <div class="bb-over" id="bbOver" style="display:none"></div>
+      </div>
+      <div class="bb-tray" id="bbTray"></div>
+      <div class="bb-tip muted" id="bbTip">Drag a block onto the board, or tap it, then tap a square.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<section class="view" id="v-flashcards">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Flashcards</h2>
+      <div class="row">
+        <select id="fcUnit"></select>
+        <select id="fcMode"><option value="due">Still learning</option><option value="all">All cards</option><option value="missed">Missed pile</option></select>
+        <button class="btn" id="fcShuffle">Shuffle</button>
+        <button class="btn" id="fcReset">Reset progress</button>
+      </div>
+    </div>
+    <div class="fc-stage">
+      <div class="fc" id="fc"><div class="face front"><span class="tag" id="fcTag"></span><div class="txt" id="fcFront"></div><span class="hint">tap / space to flip</span></div><div class="face back"><div class="txt" id="fcBack"></div></div></div>
+    </div>
+    <div class="row" style="justify-content:center" id="fcBtns">
+      <button class="btn bad" id="fcAgain">✗ Again <span class="kbd">1</span></button>
+      <button class="btn good" id="fcGot">✓ Got it <span class="kbd">2</span></button>
+    </div>
+    <div class="stats" style="margin-top:14px" id="fcStats"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <div class="card" id="quizSetup">
+    <h2>Multiple Choice</h2>
+    <div class="row">
+      <label>Units <select id="qUnit"></select></label>
+      <label>Questions <select id="qCount"><option>10</option><option selected>20</option><option>40</option><option value="999">All</option></select></label>
+      <button class="btn primary" id="qStart">Start quiz</button>
+      <button class="btn" id="qMissed">Retry my misses</button>
+    </div>
+    <p class="muted" id="qHist" style="font-size:.88rem;margin-top:10px"></p>
+  </div>
+  <div class="card" id="quizRun" style="display:none;margin-top:16px"></div>
+</section>
+
+<!-- FREE RESPONSE -->
+<section class="view" id="v-write">
+  <div class="card">
+    <h2>Free Response</h2>
+    <p class="muted" style="margin-top:-4px">Write your answer like it's the real exam, then check it. Key points are matched by keyword, so use the course vocabulary. That's what earns points anyway.</p>
+    <div class="row"><select id="frPick" style="max-width:100%"></select></div>
+    <div id="frBox" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- CHEAT SHEET -->
+<section class="view" id="v-cheat">
+  <h2>Last-hour cheat sheet</h2>
+  <div class="cheat">
+    <div class="cs"><h3>The core idea</h3><ul>
+      <li>To be human = to be in <b>relationship</b> (truly yourself)</li>
+      <li><b>Evil</b> = enemy of human nature (Ignatius); takes away humanity</li>
+      <li><b>Sin</b> = "miss the mark"; breaks relationship; anything stopping flourishing</li>
+      <li><b>Heaven</b> = relationship w/ God · <b>Hell</b> = lack of it · our choice · in kairos</li>
+      <li><b>Freedom</b> = true to your nature → grow into who you're made to be</li>
+      <li>No free will (pure addiction) = no sin · act is just an act, <b>motivation</b> is the sin</li></ul></div>
+    <div class="cs"><h3>Time</h3><table class="mini">
+      <tr><th>Chronos</th><td>measured, chronological; moments pass forever; Jesus lived here</td></tr>
+      <tr><th>Kairos</th><td>God's time; unmeasurable; moments last; no death; friends after a year</td></tr></table>
+      <p class="muted" style="font-size:.82rem;margin:6px 0 0">Time = artificial measure between 2 points; 1st Roman sundial 3rd c. BCE</p></div>
+    <div class="cs"><h3>Faith → Belief → Religion</h3><table class="mini">
+      <tr><th>Faith</th><td>indescribable encounter w/ divine; intimate, personal, unexplainable</td></tr>
+      <tr><th>Belief</th><td>language/articulation; expressions, imagination</td></tr>
+      <tr><th>Religion</th><td>organization of belief; dogmas, doctrines, rules, ministries</td></tr></table>
+      <ul><li>Never a crisis of <b>faith</b>, only of belief/religion</li><li>Theology = faith seeking understanding</li><li>Faithful community = be yourself · cult = be someone else</li></ul></div>
+    <div class="cs"><h3>Revelation</h3><ul>
+      <li>God revealing himself to humanity <b>for our salvation</b> (relationship)</li>
+      <li><b>Creation</b> → natural/observable world (science)</li>
+      <li><b>Incarnation</b> → Jesus → Church (Tradition)</li>
+      <li><b>Inspiration</b> → Scripture → Bible</li>
+      <li><b>DSC</b>: Karl Rahner → Pope John Paul II; since Vatican II (1960s)</li>
+      <li>God = communicator <i>and</i> communicated</li>
+      <li>Entry of <b>divine meaning and value into human history</b></li>
+      <li>Jesus = final & complete revelation</li></ul></div>
+    <div class="cs"><h3>World religions</h3><ul>
+      <li>People of the Book: Allah / YHWH / Triune God</li>
+      <li>Islam: Jesus = prophet; Muhammad = Seal of the Prophets; Quran</li>
+      <li>West: Christianity ~30.7% · Islam ~24.9% · Judaism ~0.2%</li>
+      <li>East: Hinduism, Buddhism, Confucianism, Shinto, Taoism</li>
+      <li>SCOTUS: 6 Catholic, 2 Protestant, 1 Jewish</li></ul></div>
+    <div class="cs"><h3>Christian family tree</h3><ul>
+      <li>Christianity = faith · Catholicism = denomination</li>
+      <li><b>1054</b> East–West Schism → Orthodox vs. Roman Catholic (political + <b>Filioque</b>, "and the Son")</li>
+      <li><b>1500s</b> Reformation: Lutherans, Anglicans, Free Church, Reformed</li>
+      <li>Protestants = peaceful divide · Catholics = stuck together</li>
+      <li>Reasons: historical, theological, political, cultural</li>
+      <li>Not "Christian": Mormons (further revelation), JWs (no Trinity; Jesus created), Salvation Army (no baptism)</li></ul></div>
+    <div class="cs"><h3>The Catholic Church</h3><ul>
+      <li>Belong = 1 faith (2 creeds) · 7 sacraments · unity w/ Rome</li>
+      <li><b>Rites</b> = liturgical traditions (culture, history, geography, people), in communion w/ Rome; ~24 = 1 Latin (92%) + 23 Eastern (e.g., Ukrainian)</li>
+      <li>Faith = God's gift by which we freely accept God's self-communication in Christ</li>
+      <li>Catholicism = <b>communal, ritual, moral, spiritual, intellectual</b></li>
+      <li>God of love can't force you to love him back</li>
+      <li>catholic = universal · early Christians = reformed Jews, minority till 4th c.</li>
+      <li>Puzzle = solved; <b>mystery = lived</b>: Unity, Trinity, Incarnation, Death, Resurrection, Salvation (Apostles' Creed)</li></ul></div>
+    <div class="cs"><h3>Greeks & Plato</h3><ul>
+      <li>Eastern religion, Western (Greek) framework</li>
+      <li>Archetypes (Ares = war) · change vs. unchanging</li>
+      <li>Relationship w/ God = <b>first ordering principle</b>; sin = chaos</li>
+      <li>Plato (429–347 BCE): Beauty, Truth, Good · <b>Forms</b> real, things imitations · senses lie · <b>Cave</b></li>
+      <li>Form of the Good at top · God perfect, we imitate</li>
+      <li>Divine knowledge in soul but forgotten → education = reclaiming</li>
+      <li>Values: dualism, soul > matter, absolute > relative, permanence > change, afterlife > now</li></ul></div>
+    <div class="cs"><h3>Aristotle</h3><ul>
+      <li><b>Substance</b> (horse) unchanging · <b>quality</b> (tall, white) changes → Eucharist</li>
+      <li><b>Potential → actual</b>; organic growth; (women "defective": false)</li>
+      <li>Epistemology: Plato <b>a priori</b> (before) · Aristotle <b>a posteriori</b> (after)</li>
+      <li><b>Teleology</b> = purpose → Catholic freedom = become who you're made to be</li>
+      <li>4 causes: <b>Material</b> (copper) · <b>Efficient</b> (workers) · <b>Formal</b> (look) · <b>Final</b> (purpose)</li>
+      <li>God = Unmoved Mover, indifferent</li></ul></div>
+    <div class="cs"><h3>Augustine vs. Aquinas</h3><table class="mini">
+      <tr><th></th><th>Augustine</th><th>Aquinas</th></tr>
+      <tr><td>Source</td><td>Plato</td><td>Aristotle</td></tr>
+      <tr><td>Big ideas</td><td>original sin; Christian = lover of God; Christ = Logos; grace</td><td>natural law; reason = freedom = human; dignity via teleology</td></tr>
+      <tr><td>God</td><td>one God in 3 persons</td><td>essence = existence; connected to creation</td></tr>
+      <tr><td>Freedom</td><td>choose the good once healed by grace</td><td>"next moment"; most free = most like God</td></tr></table>
+      <ul><li>Soul = form, body = matter · image & likeness = freedom to love & be loved</li><li>Ignatian: God in all things · angels: one decision</li></ul></div>
+    <div class="cs"><h3>Grace</h3><ul>
+      <li>God's <b>unmerited free gift</b>; heals nature; no good act toward salvation without it</li>
+      <li><b>Prevenient</b> (before) → <b>Cooperating</b> (with) → <b>Perfect</b> (final union)</li>
+      <li>Predestination: God's sovereign will · no merit earns salvation</li>
+      <li>Protestant: <b>sola gratia</b> (Luther, Calvin) · Catholic: via <b>sacraments</b> + cooperation</li></ul></div>
+    <div class="cs"><h3>Doctrine & heresies</h3><ul>
+      <li>Doctrine = teaching (catechesis/catechism); <b>apologetic</b>, counters heresy</li>
+      <li>Heresy = refusing a required truth; Aquinas: from weakness/misunderstanding</li>
+      <li><b>Arian</b>: Christ not divine · <b>Apollinarian</b>: no human mind/will · <b>Docetism</b>: didn't really die/only seemed human · <b>Donatism</b>: sinful clergy invalid · <b>Gnostic</b>: saved by knowledge · <b>Manichaean</b>: light vs. dark · <b>Nestorian</b>: two persons · <b>Pelagian</b>: no original sin, effort saves</li></ul></div>
+  </div>
+</section>
+</main>
+
+<script>
+// ===== REIL 228 study content — built from class notes Sept 1 – Oct 20, 2026 =====
+const UNITS = [
+{ id:1, title:"Evil, Sin, Time, Heaven & Hell", date:"Sept 1", time:"25 min",
+  big:"Everything in this course runs on one idea: to be human is to be in relationship. Evil and sin break relationship; heaven is relationship; hell is its absence.",
+  sections:[
+   {h:"Is evil relative?", p:[
+    "The class opened by testing whether evil is just opinion: Hitler thought he was \"protecting Germany\"; if the majority calls something evil, is the minority wrong? Slavery takes away choice, but is it still evil if the choice is \"work or die\"? Spousal rape wasn't illegal before the 1950s; was it still evil?",
+    "Point: we use the same words (\"evil,\" \"sin\") but mean different things, so we need a real definition."]},
+   {h:"The definition the course uses", p:[
+    "<b>St. Ignatius of Loyola:</b> \"Evil is the enemy (opposite) of human nature.\" <i>Human nature</i> = how God made us.",
+    "<b>To be human is to be in relationship</b>, which is also how you are truly yourself.",
+    "So <b>evil = whatever takes away someone's humanity and ability to be in relationship</b> (whatever lets human nature be undermined).",
+    "<b>Sin</b> comes from Greek for <b>\"to miss the mark\" / \"to fall short.\"</b> Sin is anything making you <i>not yourself</i>. If evil breaks relationship, then <b>to sin is to break relationship</b>. In the notes: \"Evil is sin.\"",
+    "<b>Group (social) sin:</b> if a gay person is afraid to come out because of societal pressure, that is a sin of the group.",
+    "Quote mentioned: \"Religion is the opium of the masses\", <b>Karl Marx</b>. The class's counterpoint: religion is meant to give <i>meaning</i>."]},
+   {h:"Time: Chronos vs. Kairos ⭐ (flagged as a likely quiz question)", p:[
+    "Time is a <b>system of measurement between two points</b>. It is <b>artificial, not natural</b>. The first sundial in Rome dates to the 3rd century BCE.",
+    "<b>Chronos</b> = chronological, <b>measured</b> time. Every moment passes and never comes back: \"You will never have this day ever again.\" Jesus existed in chronos.",
+    "<b>Kairos</b> = <b>God's time</b>, <b>not measurable</b>. Moments <i>last</i>: two friends pick up right where they left off after a year. There is no death in kairos; feeling still connected to a loved one who died is faith, and that is kairos. God exists in kairos.",
+    "Both are connected to Catholic belief."]},
+   {h:"Heaven & Hell", p:[
+    "<b>Heaven</b> = a reality where we are <b>connected with God</b>, our best selves, <b>in relationship</b>.",
+    "<b>Hell</b> = <b>lack of relationship</b>.",
+    "Heaven and hell exist in <b>kairos</b>. They aren't only something that happens at death; they are the <b>result of our choices</b>.",
+    "God does not condemn us. We choose hell by acting against our nature. Even then there is <b>hope</b>: always an opportunity for relationship with God and redemption."]}
+  ],
+  hook:"Relationship = human. Break it = sin/evil/hell. Live it = heaven. Chronos is a clock; Kairos is a hug that makes a year disappear."
+},
+{ id:2, title:"Sin, Freedom & Free Will", date:"Sept 8", time:"20 min",
+  big:"Freedom means acting true to your nature. Sin requires free will, so where there is no free choice (pure addiction), there is no sin.",
+  sections:[
+   {h:"Treating yourself poorly is sin", p:[
+    "Unhealthy habits (poor eating, poor sleep) and <b>believing you are not good enough</b> are sins: they work against how God made you.",
+    "The voice in your head telling you you're inferior is \"of the devil.\" <b>The devil only needs to convince you that you're inferior; God says everyone is fine (good).</b>",
+    "Marketing targets people's weaknesses: smoking ads make it seem cool, McDonald's yellow \"M\" triggers hunger, Coke's red and white match Santa."]},
+   {h:"Freedom & intention", p:[
+    "<b>Freedom = behaving in a way true to one's nature.</b> Unhealthy \"crutches\" oppose that nature.",
+    "<b>Intention matters.</b> Using self-criticism to motivate yourself isn't necessarily sin. Lying may not always be sin, e.g., to a solicitor asking for your parents, or to an addict asking if you have cash.",
+    "Forgiving others is easy; <b>forgiving yourself is harder.</b>"]},
+   {h:"Free will, addiction, and choice", p:[
+    "<b>Free will is required to be a person.</b> A person with no free will has no ability to pick heaven or hell.",
+    "<b>Pure addiction is not a sin</b>, because the addicted person no longer has free will. <b>But</b> if someone knows they're susceptible and still chooses to take the substance, <i>that choice</i> is the sin. (Aquinas later: \"the act is just an act; the motivation is the sin.\")",
+    "Per lecture, <b>suicide is no longer considered a sin</b> in the way it once was: it's seen as a <b>collective</b> failure. Society failed the person, who felt no community and was placed where they didn't have a real choice.",
+    "<b>No one can condemn you to heaven or hell.</b> It is your own choice to be in relationship or not."]}
+  ],
+  hook:"No free will → no sin. Sin is in the choosing, not the chemistry."
+},
+{ id:3, title:"Faith, Belief, Religion & Revelation", date:"Sept 8", time:"35 min",
+  big:"Faith is the encounter, belief is the words, religion is the organization. That's why there can never be a crisis of faith, only of belief or religion. Revelation is God communicating God's very self to us for our salvation.",
+  sections:[
+   {h:"The pyramid (marked EXAM MATERIAL in the notes)", p:[
+    "<b>FAITH</b>: an <b>indescribable encounter with the divine</b>, initiated by God. Intimate, personal, unexplainable. Words can't be used.",
+    "<b>BELIEF</b>: <b>language applied to the encounter</b>; the organization and articulation of faith. Languages, expressions, imagination.",
+    "<b>RELIGION</b>: the <b>organization of belief</b>; people coming together around shared belief. Organizations, dogmas, doctrines, rules, ministries.",
+    "<b>Dating example:</b> you see someone and unexplainable feelings occur → <i>faith</i>. You start dating, set boundaries, agree on things → <i>belief</i>. You marry and start a family → <i>religion</i>.",
+    "<b>Food example:</b> a food's taste can be described, but only fully understood when eaten."]},
+   {h:"Consequences of the pyramid", p:[
+    "Faith can't be communicated; once you communicate it, it's belief. Some value is lost in translation, so you must <b>trust</b> others to trust your belief, and that takes relationship. <b>Communication is the only way to keep relationship.</b>",
+    "⭐ <b>There can never be a crisis of faith.</b> Faith is something that <i>happens to you</i>. There can only be a <b>crisis of belief and religion</b>, which comes from miscommunication.",
+    "<b>Indoctrination</b>, forcing your beliefs on others, is a sin. A <b>faithful community</b> lets you be fully yourself; a <b>cult</b> forces you to be someone else or disconnect.",
+    "True religion is meant to help you be yourself; religions must have beliefs based around relationship.",
+    "Abrahamic religions (Christianity, Judaism, Islam) believe in the <b>same God (conceptually)</b> but disagree on beliefs."]},
+   {h:"Theology & Revelation", p:[
+    "<b>Theology = faith seeking understanding.</b> (Classic phrase from St. Anselm.)",
+    "<b>Revelation = God revealing himself to humanity for our salvation</b> (heaven), i.e., <b>for relationship</b>.",
+    "<b>HOW? Three ways (the diagram):</b><br>① <b>Creation</b> → natural world → observable world (science/secular; undeniable, researchable)<br>② <b>Incarnation</b> (Christ) → Jesus of Nazareth → Catholic Church (Tradition)<br>③ <b>Inspiration</b> → Scripture → Bible (fundamental)<br>…all three arrive at <b>\"You & Me.\"</b> Going back from us to God is a \"large leap from faith to belief.\"",
+    "During the <b>Second Vatican Council (Vatican II)</b>, policies changed to allow the teachings of God to all."]},
+   {h:"Revelation as Divine Self-Communication (DSC)", p:[
+    "Since <b>Vatican II (1960s)</b>, it became common to describe revelation as <b>Divine Self-Communication</b>.",
+    "DSC is the work of <b>Karl Rahner</b>, adopted by <b>Pope John Paul II</b>.",
+    "God communicates <b>God's very self</b> to us (and to creation). <b>God is both (1) the communicator and (2) what is being communicated.</b>",
+    "God communicates something about the divine nature in order to act in <b>relationship</b>.",
+    "⭐ <b>Revelation consists of the entry of divine meaning and value into human history</b>, meaning and value beyond what human beings could grasp or achieve left to their own resources.",
+    "God already knows us, so when he reveals himself there is <i>already</i> a relationship. (Lecture example: why the Church sees abortion as wrong, since it believes the relationship with God is formed at conception.)"]},
+   {h:"Idolatry & monotheism", p:[
+    "<b>Idolatry</b> = recognizing gods other than your own; we create \"gods\" like wealth and people.",
+    "Per lecture, <b>monotheism</b> is a choice of one God, but it doesn't deny the existence of other gods; denying things outside your understanding is dangerous.",
+    "Extremists create fear. That is not religion; it disrupts relationship. Revelation is the passing of information <i>and</i> relation."]}
+  ],
+  hook:"Faith = Feel it. Belief = Say it. Religion = Organize it. Revelation comes three ways (C-I-I): Creation, Incarnation, Inspiration. Rahner's DSC: God is the sender AND the message."
+},
+{ id:4, title:"Monotheism in the West & World Religions", date:"Sept 15", time:"15 min",
+  big:"Judaism, Christianity and Islam are the \"People of the Book\": same roots, same God, different ways.",
+  sections:[
+   {h:"The People of the Book", p:[
+    "<b>Islam</b>: God is <b>Allah</b>. <b>Judaism</b>: God is <b>YHWH</b>. <b>Christianity</b>: God is the <b>Triune God</b> (Father, Son, Holy Spirit).",
+    "They share the same faith, expressed in different ways. Muslims, Christians and Jews have the same roots, so technically they worship the same God."]},
+   {h:"Islam vs. Christianity", p:[
+    "Muslims <b>do not believe Jesus is the Son of God</b>. Jesus is part of the <b>line of prophets that ended with Muhammad</b>.",
+    "<b>Muhammad = the \"Seal of the Prophets\"</b>, the last prophet, whose revelations are in the <b>Quran</b>.",
+    "<b>Both believe:</b> one God · creation of the universe out of nothing · Abraham and Moses in the line of prophets (Muslims include Jesus) · a Judgment Day for believers · heaven and hell."]},
+   {h:"Major world religions (\"believers\" and \"nonbelievers\")", p:[
+    "<b>West:</b> Judaism (~0.2%, ~14.7 million), Islam (~24.9%), Christianity (~30.7%, the <b>largest</b>; notes give ~1.9B Christians and ~1.37B Catholics). Christianity: Catholic, Orthodox, Protestant.",
+    "<b>East:</b> Hinduism, Buddhism, Confucianism, Shintoism, Taoism.",
+    "Many Christians hold political office. U.S. Supreme Court example from class: <b>6 Catholic, 2 Protestant, 1 Jewish</b>."]}
+  ],
+  hook:"Allah / YHWH / Trinity = one God, three Books. Muhammad = the Seal."
+},
+{ id:5, title:"Christianity, Catholicism, Protestantism & Orthodoxy", date:"Sept 15", time:"20 min",
+  big:"Christianity is the faith; Catholicism is one denomination within it. The family tree split twice: East vs. West in 1054, then the Protestant Reformation in the 1500s.",
+  sections:[
+   {h:"The umbrella", p:[
+    "<b>Christianity is the faith</b> (the category). <b>Catholicism is a denomination within Christianity.</b>",
+    "Family tree: <b>Early Christianity</b> → <b>Early Orthodoxy</b> (East) and <b>Roman Catholicism</b> (West) → from Roman Catholicism came the <b>Protestant Reformation</b>.",
+    "<b>Reformation of the 1500s in Europe</b> produced: <b>Lutherans, Anglicans, Free Church, Reformed.</b>",
+    "Catholics and Protestants head in the same direction, but <i>how</i> each gets there differs. <b>Protestants</b>: go the same way until a disagreement, then a <b>peaceful divide</b> (so there are many Protestant denominations). <b>Catholics</b>: no one is going to let go; they're stuck with each other, \"messy, crazy, dysfunctional.\""]},
+   {h:"Why distinctions exist", p:[
+    "Reasons for distinctions within Christianity: <b>historical, theological, political, cultural (and tradition).</b>",
+    "Culture is different from religion: someone can be Christian by religion but keep Buddhist memorials by culture."]},
+   {h:"Catholic vs. Orthodox", p:[
+    "The <b>East–West Schism of 1054</b> (the Great Schism) split the <b>Roman Catholic Church</b> and the <b>Eastern Orthodox Church</b>.",
+    "Mostly <b>political</b>, but with other disagreements, especially about the <b>Holy Spirit: the Filioque</b>.",
+    "<span class='flag'>Heads up:</span> <i>Filioque</i> is Latin for \"and the Son.\" The West added it to the creed from the Council of Constantinople, saying the Spirit proceeds from the Father <i>and the Son</i>; the East rejected the addition. Your notes link it to the Council of Constantinople, so mention both."]},
+   {h:"Catholic vs. American Protestant; \"others\"", p:[
+    "Latin/Roman Catholicism vs. <b>American Protestantism</b>: <b>so many different, independent churches.</b>",
+    "Groups are judged \"Christian\" based on their understanding of the <b>sacrament of Baptism</b> and <b>Trinitarian theology</b>; groups that differ are \"others,\" not considered Christian (see Unit 6)."]}
+  ],
+  hook:"1054 = East/West split (Filioque). 1500s = Protestant split (Lutheran, Anglican, Free Church, Reformed). Protestants divide peacefully; Catholics stay messy together."
+},
+{ id:6, title:"The Catholic Church: Rites, Faith & Mysteries", date:"Sept 22", time:"35 min",
+  big:"To be Catholic is one faith, seven sacraments, one unity with Rome, lived through about 24 Rites. Faith is God's gift, freely accepted. The core mysteries are lived, not solved.",
+  sections:[
+   {h:"What it means to belong to the (Roman) Catholic Church", p:[
+    "① <b>One profession of faith</b> (the <b>two creeds</b>: Apostles' and Nicene)<br>② <b>One celebration of the 7 sacraments</b><br>③ <b>One hierarchical unity</b> (in union with Rome)"]},
+   {h:"Rites ⭐ (the professor's own short-answer example: \"What are Rites?\")", p:[
+    "<b>Rites = liturgical traditions</b> of the Catholic Church. They <b>evolved through church history</b>, based on <b>culture, history, geography, and people</b>.",
+    "<b>All Rites are part of the Catholic Church</b> because they are <b>in communion with Rome</b>.",
+    "Historical designation: <b>\"East\" or \"West\" within the Roman Empire</b>. Western part → <b>Latin (Roman) Rite</b>; Eastern part → <b>Eastern Rites</b>. Today: \"Latin Catholics\" and \"Eastern Catholics.\"",
+    "About <b>24 Rites: 1 Latin/Western Rite (~92% of Catholics) + ~23 Eastern Rites.</b>",
+    "Example: <b>Ukrainian Catholic</b>. Catholicism that holds your own history and culture."]},
+   {h:"Roman Catholic vs. Orthodox", p:[
+    "Both fall under Christianity. <b>Orthodox are not in union with Rome.</b>",
+    "Per lecture, the Catholic Church considers the Orthodox as (effectively) \"Protestant.\" <span class='flag'>Nuance:</span> officially the Church calls them separated Eastern churches with valid sacraments. Use the lecture's wording, but you can add that nuance."]},
+   {h:"Catholic understanding of faith", p:[
+    "⭐ <b>Faith is a gift of God by which we freely accept God's self-communication in Christ.</b>",
+    "Faith is God's self-communication, freely accepted by us. God communicates through Jesus.",
+    "⭐ <b>Catholicism is a communal, ritual, moral, spiritual, and intellectual expression of the Christian faith.</b> (Memorize the 5: <b>C-R-M-S-I</b>: \"Catholics Really Must Seek Insight.\")"]},
+   {h:"What makes someone Christian?", p:[
+    "<b>Jesus Christ is the final and complete revelation of God.</b> There is <b>no new revelation beyond Jesus</b>, only a <b>deeper understanding</b> of Jesus.",
+    "God is the only one who loves me unconditionally. ⭐ <b>\"There's one thing a God of love cannot do: force you to love him back.\"</b> God's love is always an offering.",
+    "<b>Groups not considered \"Christian\" in America:</b><br>• <b>Mormons</b>: issue with Christology. The Book of Mormon gives further revelation, so Jesus is not the final revelation.<br>• <b>Jehovah's Witnesses</b>: issue with Christology. They reject the Holy Trinity and teach that Jesus was created.<br>• <b>Salvation Army</b>: no baptism.<br>• Careful: the dividing line is <i>not</i> being \"born again\" (an important distinction)."]},
+   {h:"History of the word", p:[
+    "Early \"Christians\" saw themselves as <b>reformed Jews</b>, and were a <b>minority until the 4th century</b>.",
+    "<b>catholic (lowercase)</b> in the creed = <b>universal</b>. Until the <b>11th century</b> there was no need for the distinction; then the <b>Great Schism</b> (East/West → Orthodox / Catholic), then the <b>Protestant Reformation (16th century)</b>."]},
+   {h:"The Mysteries of Christianity", p:[
+    "⭐ <b>\"A puzzle is meant to be solved; a mystery is meant to be lived.\"</b> You only \"solve\" a mystery through experience.",
+    "What mainstream Christian denominations share: <b>Unity</b> (one \"faith\") · <b>Trinity</b> (Father, Son, Holy Spirit) · <b>Incarnation</b> (Jesus Christ is the 2nd Person of the Trinity) · <b>Death of Jesus</b> · <b>Resurrection of Jesus</b> · <b>Salvation in Jesus Christ</b>.",
+    "These chief mysteries are articulated in the <b>Apostles' Creed</b> (and the Nicene Creed). If you don't accept them, you're not considered Christian.",
+    "⭐ <b>To understand these mysteries, you must understand your own life.</b>"]}
+  ],
+  hook:"1 faith · 7 sacraments · 1 Rome. 24 Rites = 1 Latin + 23 Eastern. Mysteries: U-T-I-D-R-S (\"Unity, Trinity, Incarnation, Death, Resurrection, Salvation\"). Puzzle = solve; mystery = live."
+},
+{ id:7, title:"Greek Roots, Order vs. Chaos & Plato", date:"Sept 22 – Oct 6", time:"30 min",
+  big:"Christianity is an Eastern religion with a Western (Greek) framework. Plato says the real world is the world of perfect Forms; we live among imitations. For Catholics, God is the perfect one and we are the imitations.",
+  sections:[
+   {h:"Faith and theology: the Greek inheritance", p:[
+    "Christianity is an <b>Eastern religion with a Western framework</b>. Western civilization was heavily influenced by the <b>Greeks</b>.",
+    "The ancient world felt full of chaos, so the Greeks sought to <b>\"order\"</b> the observable world, beginning with <b>categorizing</b>.",
+    "Ideas of <b>the good, the beautiful, the just</b>: absolute moral and aesthetic values.",
+    "The <b>pre-philosophical Greek mind</b> used <b>archetypal principles</b> and <b>mythic personifications</b>. Example: <b>Ares</b> is the god of war <i>because of war itself</i>.",
+    "The Greeks' two critical distinctions: <b>change</b> (constant change in the world) vs. <b>the unchanging</b> (immutable structure, which they valued). Observations of the unchanging became the foundation for Plato, and all of this eventually gave \"birth\" to Greek philosophy."]},
+   {h:"Order vs. Chaos (two ways of talking about reality)", p:[
+    "Humans fear chaos because of change and tend to prefer order. Is that taught or innate? (Lecture: we're made in the image of God, so we prefer order.)",
+    "<b>Religion is a way of ordering chaos.</b>",
+    "⭐ <b>The human being in relationship with God is the first ordering principle</b>; all other relationships are built from it. <b>Sin is when this order is disrupted</b>; sin is the first principle of chaos.",
+    "Someone else's world can look like chaos to you. A society that doesn't understand religion lacks the language for relationship."]},
+   {h:"Plato (429–347 BCE): Ideas / Forms", p:[
+    "Big three: <b>Beauty, Truth, Good</b>. Why can we describe the same beauty differently? Because the <b>Idea/Form is real</b>; things are imitations of it.",
+    "<b>Do not trust the senses</b>: the senses lie to us. People make different interpretations of the same picture based on personal experience.",
+    "<b>Allegory of the Cave:</b> we are like prisoners in a cave watching shadows cast by a fire on the wall, relying on our senses and convinced the shadows are real. We <i>can</i> leave, but we don't, because the artificial reality is comfortable (like <i>The Matrix</i>).",
+    "\"Universal passion restores a former unity.\"",
+    "<b>Plato's Forms and Things (diagram):</b> <b>Form of the Good</b> on top → Form of Table (coffee table, dining table, desk), Form of Justice (Constitution, Bill of Rights), Form of Cat (individual cats).",
+    "⭐ We live in the <b>world of imitation</b>. We all imitate the \"perfect human\": <b>perfect person = God</b>. When we're good at something, we <i>participate</i> in that perfection. If one person is missing, a piece of God is missing. <b>God is perfect and we are the imitation of that.</b>"]},
+   {h:"Plato's concept of the Divine", p:[
+    "⭐ Knowledge of the divine is <b>implicit in every soul, but forgotten</b>.",
+    "<b>Education is about re-claiming what you have lost.</b> You're born with everything you need; as you grow you forget and are socialized into preferences. Babies aren't caught up in the complexities of reality; they're free to be themselves."]},
+   {h:"General characteristics of Platonic values", p:[
+    "• A sense of <b>dualism</b> in reality<br>• <b>Philosopher vs. the common man</b> (once you put the perfect into words, it's no longer perfect)<br>• <b>Mind and soul over material matter</b><br>• <b>Pre-existing ideal Forms over the phenomenal world</b> (beauty, love, justice)<br>• <b>Absolute over relative</b><br>• <b>Permanence over flux/change</b><br>• <b>The posthumous spiritual life over the present physical life</b>"]}
+  ],
+  hook:"Plato looks UP (to perfect Forms, before experience). Cave = shadows = senses lie. Education = remembering."
+},
+{ id:8, title:"Aristotle: Categories, Potential→Actual, Four Causes", date:"Oct 6 – Oct 13", time:"30 min",
+  big:"Aristotle looks AROUND: knowledge comes after experience. Things have unchanging substance and changeable qualities, and everything moves from potential to actual toward its purpose. Catholicism takes this as: freedom is growing into who God made you to be.",
+  sections:[
+   {h:"Doctrine of \"Categories\"", p:[
+    "Things can be said in many ways. A <b>tall white horse</b>: \"tall\" in one sense, \"white\" in another, \"horse\" in another.",
+    "<b>\"Horse\" = substance</b> (one category). <b>\"Whiteness\" and \"tallness\" = qualities</b> (other categories).",
+    "⭐ <b>Substance is the primary reality, upon which quality depends for its existence.</b> <b>Substance cannot change; quality can.</b> A person is based on substance, not quality.",
+    "Lecture questions: Is a transgender person still male? Can a gay man change his sexual orientation? The professor's angle: if who you are is how God made you, that is <i>substance</i>.",
+    "<b>Applications:</b> in the sacraments (Eucharist), the <b>substance changes</b> (bread and wine → body and blood) while the <b>qualities don't</b>. The Church historically justified <b>slavery</b> by dehumanizing people, treating their very substance as less."]},
+   {h:"Aristotle and organic biology", p:[
+    "Recognized <b>natural growth and development</b>: organisms strive from <b>imperfection to perfection</b>. He observed fetal development.",
+    "Things move from a <b>state of potential to a state of actuality</b>. Catholicism: we move toward God, and sin impedes us.",
+    "Aristotle believed women were \"defective\"/imperfect males because he didn't understand internal sex organs. <b>Now known to be untrue.</b> Christianity and the West took inspiration from this: women, and people with disabilities, were seen as \"less than.\"",
+    "His reasoning against homosexuality: the man who is penetrated takes the \"imperfect,\" passive role assigned to women. Lesbians weren't condemned because both were already seen as \"imperfect.\"",
+    "Lecture point: gender, sexuality and \"order\" are partly <b>human constructs</b>, and religion is often used as an excuse. Example contradiction: being pro-life but not caring for the child once born."]},
+   {h:"Epistemology (theory of knowledge: \"How do you come to know something?\")", p:[
+    "⭐ <b>Plato = a priori</b> (\"before\" experience).",
+    "⭐ <b>Aristotle = a posteriori</b> (\"after\" experience): knowledge happens by experiencing."]},
+   {h:"Teleology", p:[
+    "<b>Teleology</b> = the <b>purpose</b> of something; <b>movement toward something</b>, being moved from potentiality to actuality.",
+    "Nothing potential is brought to act unless by something that already exists in actual, realized form.",
+    "Catholicism: <b>grace gives you an urge to become better</b>. Moving people toward actuality/perfection is the job of the Church.",
+    "⭐ <b>Catholicism says freedom is to be yourself, to grow into who you're made to be: to gravitate toward God by being yourself.</b>",
+    "⭐ <b>Anything preventing a person from flourishing is sin.</b>",
+    "The lecture's \"crisis in religion\": a homosexual man who can't express who he is; a woman called to the priesthood who can't be a priest."]},
+   {h:"The Four Causes (\"Why is there something?\")", p:[
+    "<b>Statue of Liberty</b> example:<br>• <b>Material cause</b>: the matter it's made of (copper, iron)<br>• <b>Efficient cause</b>: the agent that makes it (the construction workers)<br>• <b>Formal cause</b>: its form, what it looks like<br>• <b>Final cause</b>: its purpose, what it stands for (the torch, its meaning)"]}
+  ],
+  hook:"Horse = substance; tall/white = qualities. Acorn → oak = potential → actual. 4 causes = Made of / Made by / Looks like / Made for (M-E-F-F)."
+},
+{ id:9, title:"Augustine & Aquinas", date:"Oct 13 – Oct 20", time:"35 min",
+  big:"Augustine baptized Plato; Aquinas baptized Aristotle. For Aquinas, to be reasonable is to be free is to be human, and being truly free means moving toward God.",
+  sections:[
+   {h:"Augustine of Hippo", p:[
+    "<b>North African Christian saint</b>, inspired by <b>Plato</b>; he adopted Plato's theology and archetypal thinking.",
+    "<b>Philosopher = \"lover of wisdom\"</b> (Plato) → <b>Christian = \"lover of God\"</b> (Augustine).",
+    "<b>Original sin:</b> all humanity participates in the sin of Adam; sin mimics Adam's fallenness. <b>Adam = embodiment of bad; Jesus = embodiment of good</b>, so behaving like Jesus is good.",
+    "A single supreme God exists in each of the 3 persons of the Trinity; the Trinity is our understanding of one God.",
+    "<b>Christ is the universal Logos</b> (Word) → truth."]},
+   {h:"St. Thomas Aquinas", p:[
+    "Inspired more by <b>Aristotle</b> (lecture: closer to the Jesuit tradition).",
+    "Recognizing <b>nature's order enhances human understanding of God's creativity</b>. Something organizes the world, engaging our senses; the ordering principle is God.",
+    "<b>Natural law</b> = the law of the natural world, which can be <b>observed by the human senses</b> in nature and is constant with divine law (example: gravity).",
+    "<b>Divine law</b> = laws coming from the mouth of Jesus.",
+    "To sin, you must behave <b>contrary to your nature with reason</b>.",
+    "⭐ <b>To be reasonable is to be free</b>, which is to be human. When humans behave freely and reasonably, they will always be <b>compassionate, loving, and merciful</b>, fully reflecting God.",
+    "Human reason and freedom are valuable on their own account: their actualization further serves the glory of God's creation. A person has <b>autonomy of will and intellect</b>.",
+    "⭐ <b>Based on Aristotle's teleology, Aquinas provided a new basis for the dignity and potential of humanity.</b>",
+    "Even human language incarnates human wisdom; with reason we can elaborate the mysteries of creation. Human intelligence and freedom receive their reality and value from God. All values move us toward God.",
+    "Freedom is freedom for yourself and for God. When people choose wrong, you forgive. Appreciate the complexity of issues (e.g., abortion: never just \"pro-life vs. pro-choice\"; have <b>compassion</b>) rather than telling people what to do."]},
+   {h:"Aquinas and human freedom", p:[
+    "The human person is the <b>autonomous part of God's universe</b> (the only autonomous beings). That autonomy allows us to <b>return freely to the source of all</b>.",
+    "Only when a person is <b>genuinely free</b> can they <b>freely love God</b> and freely realize their exalted spiritual destiny. When you are free, you are most like God.",
+    "⭐ Human freedom is thought of as the <b>\"next moment\"</b>: you're bound by previous decisions (which don't change who you are), but <b>you are free for the next moment</b>.",
+    "⭐ <b>The act is just an act; the motivation is the sin.</b> Addiction (not free) is not a sin; the motivation is.",
+    "Aquinas's appreciation of human nature extended to the <b>body</b>: <b>the soul is the form of humanity; the body is the matter</b>. Incarnation lets the body experience; the more options, the more you can use free will. (Lecture example: different cultures build differently, e.g., U.S. parking lots vs. tall Chinese buildings, because of different appreciations and needs.)"]},
+   {h:"\"God created mankind in his image and likeness\"", p:[
+    "This means <b>freedom: to love and to be loved</b>.",
+    "Freedom is the foundation of: <b>human dignity</b> · <b>conscience and its formation</b> · <b>sin and grace</b> · <b>faith</b> · what distinguishes humanity from other creatures and forms of creation (including angels). Note: <b>angels make one decision</b>, for God or not."]},
+   {h:"Aquinas and God", p:[
+    "⭐ <b>Aristotle:</b> God is the <b>Unmoved Mover</b>, <b>indifferent to creation</b>, self-contemplating.",
+    "⭐ <b>Aquinas:</b> <b>God's true essence is existence.</b> God communicated existence to his creation; creation really receives the act of existence from God. Only this way was Aquinas's God (the Prime Mover) genuinely connected to the creation he moved.",
+    "Aquinas's appropriation of Aristotle: <b>we know concrete things first (via the senses) before we know universals.</b> Humans are <b>matter and spirit</b>, so human cognition must reflect both.",
+    "⭐ <b>Ignatian principle: encounter (see) God in ALL things.</b>"]},
+   {h:"Augustinian or Thomistic?", p:[
+    "Two <b>different approaches to doing theology</b>, with variations of each and modern adaptations.",
+    "<b>Augustinian = Platonist</b>; <b>Thomistic = Aristotelian</b>."]}
+  ],
+  hook:"Augustine ↔ Plato ↔ original sin & grace. Aquinas ↔ Aristotle ↔ natural law, reason = freedom, God's essence = existence."
+},
+{ id:10, title:"Human Nature, Grace, Doctrine & Heresies", date:"Oct 20", time:"35 min",
+  big:"Augustine: original sin wounded human nature, so only God's free, unearned grace can heal the will and save us. Doctrines (teachings) developed to counter heresies.",
+  sections:[
+   {h:"The problem of human nature", p:[
+    "<b>The Fall and \"Original Sin.\"</b> <b>Augustine</b> believed <b>human nature is wounded by original sin</b>.",
+    "<b>Original sin:</b> humans are born with a sinful nature, inherited from Adam and Eve.",
+    "This sinful condition makes it <b>impossible for humans to come to God on their own</b>.",
+    "It is Augustine's way of explaining <b>why bad things happen to good people</b>."]},
+   {h:"The need for divine grace", p:[
+    "⭐ <b>Grace is God's unmerited gift</b> that heals and restores human nature.",
+    "Augustine: <b>salvation and human freedom are only achieved through God's grace.</b> Human free will is weakened by sin.",
+    "⭐ <b>Key concept:</b> without God's grace, humans are unable to perform any good actions that lead to salvation.",
+    "Grace is a <b>free gift of God's love, not depending on merit</b>; God's act of <b>divine assistance</b>. It helps us become <b>authentic human beings</b> and lets us be our original selves.",
+    "Grace isn't quantifiable: you have grace or you don't. When God is with you, God is there fully."]},
+   {h:"Grace and the will (Augustine's three types)", p:[
+    "<b>Grace restores the (free) will.</b>",
+    "① <b>Prevenient grace</b> (notes spell it \"prevention\"): grace that <b>goes before</b> human action, making the soul capable of choosing good.",
+    "② <b>Cooperating grace</b>: after prevenient grace, humans <b>cooperate</b> with God's grace, choosing to act in accordance with the divine will.",
+    "③ <b>Perfect(ing) grace</b>: the <b>final perfection of the soul in union with God</b>."]},
+   {h:"Augustine and free will; predestination; merit", p:[
+    "Augustine <b>does not deny free will</b>, but it is <b>impaired by sin</b>. Grace restores free will, so humans can freely choose God; <b>without grace, free will is bound to sin</b> and cannot move toward God.",
+    "⭐ <b>Key concept: freedom is not the ability to choose anything; it is the ability to choose what is good, once the soul has been healed by grace.</b>",
+    "<b>Predestination:</b> Augustine believes in the <b>sovereign will of God</b>; God's grace is given freely. Key text: <i>\"God predestines some to salvation, and the rest He allows to follow their own desires, thus leading to their destruction.\"</i>",
+    "<b>Grace and merit:</b> <b>no human action can earn salvation</b> or merit God's grace. Once grace is given, humans can do good works, but those works are <b>not meritorious on their own</b>; they are <b>signs of God's action in the soul</b>."]},
+   {h:"Catholic vs. Protestant takes on Augustine and grace", p:[
+    "<b>Protestantism: <i>sola gratia</i> (\"grace alone\")</b>. Reformation, <b>Martin Luther and John Calvin</b>: grace alone is sufficient for salvation. <b>Predestination</b>: debate over free will and human agency.",
+    "<b>Catholicism:</b> grace is needed for salvation and is <b>administered through the sacraments</b>; humans <b>cooperate with grace</b>.",
+    "<b>Key takeaways on Augustine:</b> human nature is corrupted by sin, so grace is essential for salvation · grace is given freely by God and enables humans to choose good, but doesn't depend on merit or effort · predestination and God's sovereign will play roles in his understanding of salvation."]},
+   {h:"Doctrinal development", p:[
+    "<b>Doctrine</b> = \"teaching,\" or \"knowledge imparted by teaching,\" of the Catholic Church. It <b>evolved, emerged, developed</b> over time. Synonymous with <b>\"catechesis\"</b> and <b>\"catechism.\"</b>",
+    "⭐ <b>Doctrines are apologetic</b>: they were meant to <b>counter heresy</b>.",
+    "<b>Heresy</b> = a refusal to accept one or more truths of the faith that are required for Catholic belief.",
+    "<b>Thomas Aquinas:</b> heresy is the result of <b>human weakness, misunderstanding</b>."]},
+   {h:"The 8 heresies (memorize!)", p:[
+    "• <b>Arianism</b>: denies the <b>divinity of Christ</b>; Jesus was a \"super-human,\" not really God.<br>• <b>Apollinarianism</b>: denies that Christ had a <b>human mind and will</b>.<br>• <b>Docetism</b>: Jesus <b>didn't really die</b> on the cross / only <i>seemed</i> human. <span class='flag'>Heads up:</span> your notes say \"someone took his place\"; the standard textbook definition is that Christ only <i>appeared</i> to have a body and suffer (Greek <i>dokein</i>, \"to seem\"). Write both.<br>• <b>Donatism</b>: rejects sacraments celebrated by clergy who were sinful or had betrayed the faith. (Church's answer: the sacrament is <b>God's work, not the priest's</b>.)<br>• <b>Gnosticism</b>: salvation achieved through (secret) <b>knowledge</b>.<br>• <b>Manichaeism</b>: 3rd century; a cosmic struggle of <b>light vs. darkness</b>; through rituals and knowledge people could win back the light from Satan (\"Star Wars\").<br>• <b>Nestorianism</b>: Christ is <b>not one person fully human and fully divine</b> but \"two persons,\" one human and one divine.<br>• <b>Pelagianism</b>: <b>denies original sin</b>; humans don't need grace, and salvation can be achieved through <b>human effort</b>. (Augustine's great opponent.)"]}
+  ],
+  hook:"Grace: Prevenient (before) → Cooperating (with) → Perfecting (end). Heresies, 2 A's, 2 D's, then G-M-N-P: \"All Apostles Doubt Donuts; Good Monks Never Panic.\""
+}
+];
+
+// ===== FLASHCARDS =====
+const CARDS = [
+[1,"St. Ignatius of Loyola's definition of evil","Evil is the enemy (opposite) of human nature, i.e., of how God made us."],
+[1,"What does it mean to be human (course definition)?","To be in relationship, which is also how you are truly yourself."],
+[1,"Course definition of evil","Whatever takes away someone's humanity and ability to be in relationship."],
+[1,"Meaning of the word \"sin\" (Greek)","\"To miss the mark\" / \"to fall short.\""],
+[1,"If evil breaks relationship, then to sin is to…","Break relationship (and be \"not yourself\")."],
+[1,"Group (social) sin example","A gay person afraid to come out because of societal pressure: the group sins."],
+[1,"Who said \"Religion is the opium of the masses\"?","Karl Marx. (Class point: religion is meant to give meaning.)"],
+[1,"What is time?","An artificial (not natural) system of measurement between two points."],
+[1,"Where/when was the first sundial in Rome?","3rd century BCE."],
+[1,"Chronos","Chronological, measured time. Every moment passes and never comes back. Jesus existed in chronos."],
+[1,"Kairos","God's time: not measurable, moments last, no death. God exists in kairos."],
+[1,"Example of kairos","Two friends picking up right where they left off after a year; feeling still connected to a loved one who died (faith)."],
+[1,"Heaven (course definition)","A reality where we're connected with God, our best selves, in relationship."],
+[1,"Hell (course definition)","Lack of relationship. We choose it; God doesn't condemn us."],
+[1,"In which kind of time do heaven and hell exist?","Kairos."],
+[2,"Why is treating yourself poorly a sin?","It goes against how God made you (your nature): unhealthy habits, believing you're not good enough."],
+[2,"What does the devil need to convince you of?","That you are inferior. God says everyone is fine/good."],
+[2,"Freedom (Sept 8 definition)","Behaving in a way true to one's nature."],
+[2,"Is pure addiction a sin? Why?","No. The addicted person has no free will. But knowingly choosing the substance when aware you're susceptible IS a sin."],
+[2,"What is required to be a person?","Free will."],
+[2,"Why is suicide no longer considered a sin (per lecture)?","It's a collective failure: society failed the person, who had no community and no real choice."],
+[2,"Who condemns you to hell?","No one. It's your own choice to be in relationship or not."],
+[2,"Can lying ever not be a sin?","Yes. Intention matters (e.g., a solicitor asking for your parents, an addict asking for cash)."],
+[3,"Faith","An indescribable encounter with the divine, initiated by God. Intimate, personal, unexplainable."],
+[3,"Belief","Language applied to the encounter: the organization and articulation of faith (languages, expressions, imagination)."],
+[3,"Religion","The organization of belief: a community of shared belief (organizations, dogmas, doctrines, rules, ministries)."],
+[3,"Dating example of faith / belief / religion","See her, unexplainable feelings = faith; dating, boundaries, agreements = belief; marriage and family = religion."],
+[3,"Why can there never be a crisis of faith?","Faith is an encounter that happens to you. Only belief and religion can be in crisis (from miscommunication)."],
+[3,"Faithful community vs. cult","A faithful community lets you be fully yourself; a cult forces you to be someone else or disconnect."],
+[3,"Indoctrination","Forcing your beliefs on others. A sin."],
+[3,"Theology","Faith seeking understanding."],
+[3,"Revelation","God revealing himself to humanity for our salvation (for relationship)."],
+[3,"Three ways God reveals himself","Creation (natural/observable world, science), Incarnation (Jesus → Church/Tradition), Inspiration (Scripture → Bible)."],
+[3,"Creation → ? → ?","Natural world → observable world (science/secular)."],
+[3,"Incarnation → ? → ?","Jesus of Nazareth → the Catholic Church (Tradition)."],
+[3,"Inspiration → ? → ?","Scripture → the Bible."],
+[3,"Divine Self-Communication (DSC): whose work, adopted by whom?","Karl Rahner; adopted by Pope John Paul II. Common since Vatican II (1960s)."],
+[3,"In DSC, God is both…","(1) the communicator and (2) what is being communicated."],
+[3,"Revelation consists of…","The entry of divine meaning and value into human history, beyond what humans could grasp on their own."],
+[3,"Idolatry","Recognizing gods other than your own; making \"gods\" of things like wealth and people."],
+[3,"What changed at Vatican II (per notes)?","Revelation described as Divine Self-Communication; teachings of God opened to all."],
+[4,"The \"People of the Book\"","Jews, Christians and Muslims: monotheism in the West."],
+[4,"Names of God: Islam / Judaism / Christianity","Allah / YHWH / the Triune God (Father, Son, Holy Spirit)."],
+[4,"Who is Jesus to Muslims?","A prophet (not the Son of God) in the line of prophets ending with Muhammad."],
+[4,"\"Seal of the Prophets\"","Muhammad: the last prophet, whose revelations are in the Quran."],
+[4,"What do Islam and Christianity both believe?","One God; creation out of nothing; Abraham and Moses as prophets; Judgment Day; heaven and hell."],
+[4,"Western religions & approx. share","Christianity ~30.7% (largest), Islam ~24.9%, Judaism ~0.2%."],
+[4,"Eastern religions named in class","Hinduism, Buddhism, Confucianism, Shintoism, Taoism."],
+[4,"Supreme Court religious makeup (class example)","6 Catholic, 2 Protestant, 1 Jewish."],
+[5,"Christianity vs. Catholicism","Christianity is the faith (category); Catholicism is a denomination within Christianity."],
+[5,"Four groups from the 1500s Reformation","Lutherans, Anglicans, Free Church, Reformed."],
+[5,"How Protestants vs. Catholics handle disagreement","Protestants: a peaceful divide (many denominations). Catholics: stay together, \"messy, crazy, dysfunctional.\""],
+[5,"Four reasons for distinctions within Christianity","Historical, theological, political, cultural (tradition)."],
+[5,"East–West Schism","1054: split into the Roman Catholic Church and the Eastern Orthodox Church. Mostly political, plus the Filioque."],
+[5,"Filioque","\"And the Son\": dispute over whether the Holy Spirit proceeds from the Father and the Son (tied to the creed of the Council of Constantinople)."],
+[5,"Distinctive feature of American Protestantism","So many different, independent churches/groups."],
+[5,"Two criteria for whether a group is \"Christian\"","Understanding of the sacrament of Baptism and Trinitarian theology."],
+[6,"Three things that make you belong to the Catholic Church","1 profession of faith (2 creeds), 1 celebration of 7 sacraments, 1 hierarchical unity with Rome."],
+[6,"The two creeds","Apostles' Creed and Nicene Creed."],
+[6,"What are Rites?","Liturgical traditions of the Catholic Church that evolved through history, based on culture, history, geography and people, all in communion with Rome."],
+[6,"How many Rites?","About 24: 1 Latin/Western Rite (~92% of Catholics) + ~23 Eastern Rites."],
+[6,"Origin of Latin vs. Eastern Rites","The Western vs. Eastern parts of the Roman Empire."],
+[6,"Example of an Eastern Catholic Rite","Ukrainian Catholic."],
+[6,"Orthodox vs. Roman Catholic difference","Orthodox are not in union with Rome."],
+[6,"Catholic definition of faith","A gift of God by which we freely accept God's self-communication in Christ."],
+[6,"Catholicism is a ___, ___, ___, ___ and ___ expression of the Christian faith","Communal, ritual, moral, spiritual, intellectual."],
+[6,"The final and complete revelation of God","Jesus Christ. No new revelation, only deeper understanding."],
+[6,"The one thing a God of love cannot do","Force you to love him back. God's love is always an offering."],
+[6,"Why Mormons aren't considered Christian (per class)","Christology: the Book of Mormon gives further revelation, so Jesus isn't final."],
+[6,"Why Jehovah's Witnesses aren't considered Christian","Christology: they reject the Trinity and say Jesus was created."],
+[6,"Why the Salvation Army isn't considered Christian (per class)","No baptism."],
+[6,"How early Christians saw themselves","As reformed Jews. A minority until the 4th century."],
+[6,"catholic (lowercase)","\"Universal,\" as in the creed."],
+[6,"Puzzle vs. mystery","A puzzle is meant to be solved; a mystery is meant to be lived (understood through experience)."],
+[6,"Chief mysteries shared by mainstream Christians","Unity, Trinity, Incarnation, Death of Jesus, Resurrection, Salvation in Jesus."],
+[6,"Incarnation","Jesus Christ is the second Person of the Holy Trinity, made flesh."],
+[6,"Where are the chief mysteries articulated?","In the Apostles' Creed (and the Nicene Creed)."],
+[6,"To understand the mysteries, you must…","Understand your own life."],
+[7,"Christianity: Eastern religion, ___ framework","Western (Greek) framework."],
+[7,"Archetypal principles / mythic personification example","Ares is the god of war because of war itself."],
+[7,"Greeks' two critical distinctions","Change (constant flux) vs. the unchanging (immutable structure), which they valued."],
+[7,"First ordering principle","The human being's relationship with God. Sin disrupts this order (the first principle of chaos)."],
+[7,"Religion is a way of…","Ordering chaos."],
+[7,"Plato's dates","429–347 BCE."],
+[7,"Plato's big three","Beauty, Truth, Good."],
+[7,"Allegory of the Cave","Prisoners watch shadows from a fire and think they're real. We trust our senses and stay in a comfortable, artificial reality."],
+[7,"Plato on the senses","Don't trust them; the senses lie."],
+[7,"Forms vs. things","Forms (perfect Ideas, e.g., the Form of Table) are real; physical things (coffee table, desk) are imitations. The Form of the Good is at the top."],
+[7,"Plato's concept of the Divine","Knowledge of the divine is implicit in every soul but forgotten. Education = reclaiming what you lost."],
+[7,"Catholic takeaway from Plato's Forms","God is the perfect one; we are imitations. When we're good at something we participate in that perfection."],
+[7,"7 characteristics of Platonic values","Dualism; philosopher over common man; mind/soul over matter; ideal Forms over phenomena; absolute over relative; permanence over change; afterlife over present life."],
+[8,"Substance vs. quality","Substance (e.g., \"horse\") is the primary, unchanging reality; qualities (tall, white) can change and depend on substance."],
+[8,"Substance/quality in the Eucharist","The substance changes (bread and wine → body and blood); the qualities (appearance, taste) stay."],
+[8,"Potential → actual","Organisms move from imperfection/potential to perfection/actuality (e.g., fetal development)."],
+[8,"Epistemology","The theory of knowledge: how we come to know something."],
+[8,"A priori vs. a posteriori","A priori = before experience (Plato). A posteriori = after experience (Aristotle)."],
+[8,"Teleology","The purpose of something; movement from potentiality to actuality toward a goal."],
+[8,"Catholic view of freedom (from Aristotle)","To be yourself: to grow into who you're made to be, gravitating toward God."],
+[8,"Sin (Oct 13 definition)","Anything preventing a person from flourishing."],
+[8,"The Four Causes","Material (matter), Efficient (agent/maker), Formal (form/look), Final (purpose)."],
+[8,"Four Causes: Statue of Liberty","Material: copper/iron. Efficient: construction workers. Formal: what it looks like. Final: what it stands for."],
+[8,"Aristotle's error about women","He thought women were defective/imperfect males. Now known false, but it shaped Western/Christian views of women and of people with disabilities."],
+[9,"Augustine: background","North African Christian saint (of Hippo), inspired by Plato."],
+[9,"Philosopher vs. Christian (Augustine)","Philosopher = lover of wisdom (Plato); Christian = lover of God (Augustine)."],
+[9,"Original sin (Augustine)","All humanity participates in Adam's sin; we're born with a sinful nature inherited from Adam and Eve."],
+[9,"Adam vs. Jesus (Augustine)","Adam = embodiment of bad; Jesus = embodiment of good."],
+[9,"Christ as Logos","Christ is the universal Logos (Word) → truth."],
+[9,"Aquinas was inspired mainly by…","Aristotle."],
+[9,"Natural law (Aquinas)","The law of the natural world, observable by the human senses and constant with divine law (e.g., gravity)."],
+[9,"Divine law","Laws coming from the mouth of Jesus."],
+[9,"Aquinas: to be reasonable is to be ___","Free (and so human): always compassionate, loving and merciful, fully reflecting God."],
+[9,"What did Aquinas base human dignity on?","Aristotle's teleology: a new basis for the dignity and potential of humanity."],
+[9,"Aquinas: human freedom is the \"___ moment\"","Next moment. You're bound by past decisions but free for the next moment."],
+[9,"Aquinas on act vs. motivation","The act is just an act; the motivation is the sin."],
+[9,"Soul and body (Aquinas)","The soul is the form of humanity; the body is the matter."],
+[9,"\"Image and likeness\" means…","Freedom: to love and be loved. The foundation of dignity, conscience, sin and grace, faith, and what distinguishes humans."],
+[9,"Angels and decisions","Angels make one decision: for God or not."],
+[9,"Aristotle's God","The Unmoved Mover: indifferent to creation, self-contemplating."],
+[9,"Aquinas's God","God's true essence is existence; God communicates existence to creation, so God is genuinely connected to it."],
+[9,"Aquinas: what we know first","Concrete things (through the senses) before universals. Humans are matter and spirit."],
+[9,"Ignatian principle","Encounter (see) God in ALL things."],
+[9,"Augustinian vs. Thomistic","Two approaches to theology: Augustinian = Platonist; Thomistic = Aristotelian."],
+[10,"Original sin's effect (Augustine)","It wounds human nature, making it impossible to come to God on our own; it explains why bad things happen to good people."],
+[10,"Grace","God's unmerited, free gift of love and divine assistance that heals and restores human nature."],
+[10,"Key concept on grace","Without God's grace, humans can't perform any good actions that lead to salvation."],
+[10,"Prevenient grace","Grace that goes before human action, making the soul capable of choosing good."],
+[10,"Cooperating grace","After prevenient grace, humans cooperate with God, choosing to act according to divine will."],
+[10,"Perfect(ing) grace","The final perfection of the soul in union with God."],
+[10,"Augustine on free will","Not denied but impaired by sin. Grace restores it; without grace the will is bound to sin."],
+[10,"Augustine's definition of freedom","Not the ability to choose anything, but the ability to choose what is good once healed by grace."],
+[10,"Predestination key text","\"God predestines some to salvation, and the rest He allows to follow their own desires, thus leading to their destruction.\""],
+[10,"Grace and merit","No human action earns salvation. Good works after grace are signs of God's action, not meritorious on their own."],
+[10,"Sola gratia","\"Grace alone\": the Protestant (Luther, Calvin) view that grace alone suffices for salvation."],
+[10,"Catholic view of grace","Needed for salvation, administered through the sacraments, with human cooperation."],
+[10,"Doctrine","\"Teaching\" / knowledge imparted by teaching of the Catholic Church; it developed over time. Synonyms: catechesis, catechism."],
+[10,"Why are doctrines \"apologetic\"?","They were developed to counter (defend against) heresy."],
+[10,"Heresy","Refusal to accept one or more truths of the faith required for Catholic belief."],
+[10,"Aquinas on heresy","It results from human weakness and misunderstanding."],
+[10,"Arianism","Denies Christ's divinity: Jesus was a \"super-human,\" not really God."],
+[10,"Apollinarianism","Denies that Christ had a human mind and will."],
+[10,"Docetism","Jesus didn't really die / only seemed human (notes: someone took his place)."],
+[10,"Donatism","Rejects sacraments by sinful or lapsed clergy. Church: the sacrament is God's work, not the priest's."],
+[10,"Gnosticism","Salvation through (secret) knowledge."],
+[10,"Manichaeism","3rd century; light vs. darkness; rituals and knowledge win back the light from Satan (\"Star Wars\")."],
+[10,"Nestorianism","Christ as two persons, one human and one divine, rather than one person fully both."],
+[10,"Pelagianism","Denies original sin; salvation through human effort without needing grace."]
+];
+
+// ===== MULTIPLE CHOICE =====  [unit, question, [options], correctIndex, explanation]
+const MCQ = [
+[1,"According to St. Ignatius of Loyola (as used in class), evil is…",["The absence of rules","The enemy/opposite of human nature","Whatever the majority condemns","Any violation of Church law"],1,"Ignatius: evil is the enemy of human nature, i.e., of how God made us."],
+[1,"The Greek root of \"sin\" means…",["To rebel","To miss the mark / fall short","To be unclean","To forget God"],1,"Sin = \"to miss the mark\" or \"to fall short.\""],
+[1,"In the course's framework, to sin is to…",["Break a law","Break relationship","Fail a ritual","Doubt God's existence"],1,"To be human is to be in relationship; evil takes that away, so sin breaks relationship."],
+[1,"Which describes KAIROS?",["Measured, chronological time","God's time: unmeasurable, where moments last","The first Roman calendar","Time measured by sundials"],1,"Kairos is God's time: not measurable, no death, moments last."],
+[1,"Two friends pick up exactly where they left off after a year apart. This illustrates…",["Chronos","Kairos","Natural law","Teleology"],1,"Moments that \"last\" across measured time = kairos."],
+[1,"\"You will never have this day ever again\" describes…",["Kairos","Chronos","Heaven","Revelation"],1,"In chronos every moment passes and never comes back."],
+[1,"According to class, hell is best described as…",["A punishment God imposes","A lack of relationship we choose","A physical place under the earth","Temporary purification"],1,"Hell = lack of relationship; God doesn't condemn, we choose."],
+[1,"Time, as defined in class, is…",["Natural and eternal","An artificial system of measurement between two points","Identical to kairos","Created at Vatican II"],1,"Artificial, not natural; the first sundial in Rome dates to the 3rd c. BCE."],
+[2,"Why is pure addiction NOT considered a sin?",["It's legal","The addicted person lacks free will","The Church never addressed it","It only harms oneself"],1,"Sin requires free will; pure addiction removes it."],
+[2,"Freedom, as defined on Sept 8, is…",["Doing whatever you want","Behaving in a way true to one's nature","Obeying Church authority","Absence of consequences"],1,"Freedom = acting true to your nature."],
+[2,"According to the lecture, the devil only needs to convince you that…",["God doesn't exist","You are inferior","Sin is fun","Heaven is fake"],1,"The devil only needs to convince you you're inferior; God says everyone is fine."],
+[2,"Why is suicide no longer considered a sin, per lecture?",["It's now legal","It is seen as a collective failure of society","The Bible never mentions it","Vatican II removed all sins"],1,"Society failed the person; it's more a collective choice."],
+[3,"Which is the correct order from most personal to most organized?",["Religion → Belief → Faith","Faith → Belief → Religion","Belief → Faith → Religion","Faith → Religion → Belief"],1,"Faith (encounter) → Belief (language) → Religion (organization)."],
+[3,"\"An indescribable encounter with the divine\" defines…",["Belief","Religion","Faith","Theology"],2,"Faith is intimate, personal, unexplainable."],
+[3,"Languages, expressions and imagination belong to…",["Faith","Belief","Religion","Revelation"],1,"Belief = language applied to the encounter."],
+[3,"Dogmas, doctrines, rules and ministries belong to…",["Faith","Belief","Religion","Kairos"],2,"Religion = the organization of belief."],
+[3,"Why can there never be a crisis of faith?",["Faith is unchangeable law","Faith is an encounter that happens to you; only belief and religion can be in crisis","Faith is guaranteed by baptism","The Pope prevents it"],1,"Crises come from miscommunication at the level of belief/religion."],
+[3,"Theology is…",["The study of all religions","Faith seeking understanding","Proof of God's existence","Church law"],1,"Classic definition (Anselm)."],
+[3,"Revelation is God revealing himself to humanity for…",["Our punishment","Our salvation","Church growth","Scientific knowledge"],1,"For our salvation, i.e., for relationship."],
+[3,"Which is NOT one of the three ways God reveals himself in the class diagram?",["Creation","Incarnation","Inspiration","Indoctrination"],3,"Creation, Incarnation, Inspiration. Indoctrination is a sin."],
+[3,"Incarnation leads to Jesus of Nazareth and then to…",["The observable world","The Catholic Church (Tradition)","The Bible","Science"],1,"Incarnation → Jesus → Church/Tradition."],
+[3,"Inspiration leads to…",["Scripture → Bible","Natural world → science","Jesus → Church","Plato → Forms"],0,"Inspiration → Scripture → Bible."],
+[3,"Revelation as Divine Self-Communication was the work of ___ and adopted by ___.",["Augustine; Pope Leo","Karl Rahner; Pope John Paul II","Aquinas; Vatican I","Martin Luther; John Calvin"],1,"Rahner's idea, adopted by JPII; common since Vatican II."],
+[3,"In Divine Self-Communication, God is…",["Only the messenger","Both the communicator and what is communicated","Silent","Communicated only through priests"],1,"God communicates God's very self."],
+[3,"Revelation consists of the entry of ___ into human history.",["Church law","Divine meaning and value","Greek philosophy","Miracles only"],1,"Divine meaning and value beyond what humans could reach alone."],
+[3,"A community that forces you to be someone else or disconnect is described as…",["A faithful community","A cult","A Rite","A denomination"],1,"A faithful community lets you be fully yourself."],
+[4,"The \"People of the Book\" are…",["Hindus, Buddhists, Taoists","Jews, Christians, Muslims","Catholics, Orthodox, Protestants","Plato, Aristotle, Augustine"],1,"Monotheism in the West."],
+[4,"Muhammad is called…",["Son of God","Seal of the Prophets","The Logos","The Unmoved Mover"],1,"The last prophet; revelations in the Quran."],
+[4,"Which belief is NOT shared by Islam and Christianity?",["One God","Jesus is the Son of God","Creation out of nothing","Judgment Day"],1,"Muslims see Jesus as a prophet, not the Son of God."],
+[4,"Which is the largest world religion?",["Islam","Hinduism","Christianity","Buddhism"],2,"Christianity ~30.7%."],
+[4,"In Judaism, God is named…",["Allah","YHWH","The Triune God","Brahman"],1,"YHWH."],
+[5,"Catholicism is best described as…",["A separate faith from Christianity","A denomination within Christianity","A Protestant church","An Eastern religion"],1,"Christianity is the faith; Catholicism is a denomination."],
+[5,"The East–West Schism that split Catholic and Orthodox happened in…",["325","1054","1517","1962"],1,"1054."],
+[5,"The Filioque controversy concerned…",["The Pope's authority over kings","The Holy Spirit proceeding from the Father \"and the Son\"","Baptism of infants","Selling indulgences"],1,"Filioque = \"and the Son.\""],
+[5,"Which was NOT a group from the 1500s Reformation listed in class?",["Lutherans","Anglicans","Reformed","Eastern Orthodox"],3,"Orthodox split in 1054, not in the Reformation."],
+[5,"Per lecture, how do Protestants typically handle disagreement?",["Stay together no matter what","Peaceful divide into new denominations","Appeal to Rome","Call an ecumenical council"],1,"Hence the many Protestant denominations."],
+[5,"Which is NOT a reason for distinctions within Christianity listed in class?",["Historical","Theological","Political","Scientific"],3,"Historical, theological, political, cultural."],
+[6,"Which is NOT one of the three marks of belonging to the Catholic Church?",["One profession of faith","One celebration of the 7 sacraments","One hierarchical unity with Rome","One single liturgical Rite"],3,"There are ~24 Rites, all in communion with Rome."],
+[6,"Rites are…",["Separate churches not in union with Rome","Liturgical traditions shaped by culture, history and geography, in communion with Rome","Protestant denominations","The seven sacraments"],1,"All Rites are part of the Catholic Church."],
+[6,"About how many Rites does the Catholic Church have?",["7","12","24 (1 Latin + ~23 Eastern)","100+"],2,"1 Latin Rite (~92%) + ~23 Eastern."],
+[6,"Ukrainian Catholic is an example of…",["A Protestant church","An Eastern Catholic Rite","Eastern Orthodoxy","A heresy"],1,"Catholicism that holds your own history and culture."],
+[6,"The Catholic Church defines faith as…",["Blind obedience","A gift of God by which we freely accept God's self-communication in Christ","Intellectual proof","Membership in a parish"],1,"Gift + freely accepted + self-communication in Christ."],
+[6,"Catholicism is a communal, ritual, moral, spiritual, and ___ expression of the Christian faith.",["Political","Intellectual","Financial","Scientific"],1,"C-R-M-S-I."],
+[6,"\"There's one thing a God of love cannot do\": what?",["Forgive","Force you to love him back","Create","Die"],1,"God's love is always an offering."],
+[6,"Why are Jehovah's Witnesses not considered Christian (per class)?",["No baptism","They reject the Trinity and teach that Jesus was created","They follow the Quran","They are \"born again\""],1,"An issue with Christology."],
+[6,"Why is the Salvation Army not considered Christian (per class)?",["No baptism","Book of Mormon","Denies Christ's death","Worships saints"],0,"No baptism."],
+[6,"Why are Mormons not considered Christian (per class)?",["They reject all scripture","The Book of Mormon gives further revelation, so Jesus isn't final","No baptism","They are Muslims"],1,"An issue with Christology."],
+[6,"Lowercase \"catholic\" in the creed means…",["Roman","Universal","Holy","Ancient"],1,"Universal."],
+[6,"\"A puzzle is meant to be solved; a mystery is meant to be…\"",["Ignored","Lived","Proven","Explained by priests"],1,"Mysteries are understood through experience."],
+[6,"Which is NOT a chief mystery shared by mainstream Christians?",["Trinity","Incarnation","Resurrection","Predestination"],3,"Unity, Trinity, Incarnation, Death, Resurrection, Salvation."],
+[6,"Before the 4th century, Christians were…",["The majority","A minority who saw themselves as reformed Jews","Officially Catholic","Mostly Greek philosophers"],1,"A minority; \"reformed Jews.\""],
+[7,"Christianity is described as an Eastern religion with a ___ framework.",["Roman","Western (Greek)","Egyptian","Persian"],1,"The West was heavily influenced by the Greeks."],
+[7,"Ares being the god of war because of war itself is an example of…",["Teleology","Archetypal principles / mythic personification","Natural law","A posteriori knowledge"],1,"The pre-philosophical Greek mind."],
+[7,"The \"first ordering principle\" is…",["The Pope","The human being's relationship with God","The natural world","Greek philosophy"],1,"Sin disrupts this order."],
+[7,"In the Allegory of the Cave, the shadows represent…",["The Forms","What our senses tell us, mistaken for reality","God","Heaven"],1,"We trust the senses and stay in a comfortable artificial reality."],
+[7,"For Plato, what is truly real?",["Physical objects","The Forms (Ideas)","Sense experience","Pleasure"],1,"Things are imitations of the Forms."],
+[7,"At the top of Plato's hierarchy of Forms is…",["The Form of Justice","The Form of the Good","The Form of Table","The Demiurge"],1,"The Form of the Good."],
+[7,"Plato's concept of the divine: knowledge of the divine is…",["Learned only from scripture","Implicit in every soul but forgotten","Impossible","Only for priests"],1,"Education = reclaiming what was lost."],
+[7,"Which is NOT a Platonic value?",["Permanence over change","Absolute over relative","Material matter over mind and soul","Posthumous spiritual life over present physical life"],2,"Plato values mind/soul over matter."],
+[8,"In \"a tall white horse,\" the substance is…",["Tall","White","Horse","All three"],2,"Tall and white are qualities."],
+[8,"For Aristotle, which can change?",["Substance","Quality","Both equally","Neither"],1,"Substance is the primary, unchanging reality."],
+[8,"In the Eucharist (as explained in class)…",["Qualities change but substance stays","Substance changes but qualities stay","Nothing changes","Both change"],1,"Bread/wine → body/blood in substance."],
+[8,"Aristotle's epistemology is…",["A priori","A posteriori","Mystical","Platonic"],1,"Knowledge comes after experience."],
+[8,"\"A priori\" means…",["After experience","Before experience","Against experience","Through grace"],1,"Plato = a priori."],
+[8,"Teleology refers to…",["The study of God","Purpose: movement from potential to actual","The theory of knowledge","The four Gospels"],1,"Telos = purpose/end."],
+[8,"Which cause of the Statue of Liberty is \"what it stands for\"?",["Material","Efficient","Formal","Final"],3,"Final cause = purpose."],
+[8,"The construction workers who built the Statue of Liberty are its…",["Material cause","Efficient cause","Formal cause","Final cause"],1,"The efficient cause = the agent."],
+[8,"According to the Oct 13 lecture, Catholicism says freedom is…",["Doing anything you like","To grow into who you're made to be, gravitating toward God","Obeying rules","Escaping the body"],1,"From Aristotle's teleology."],
+[9,"Augustine was mainly inspired by…",["Aristotle","Plato","Luther","Muhammad"],1,"Augustinian = Platonist."],
+[9,"For Augustine, a Christian is a…",["Lover of wisdom","Lover of God","Follower of law","Philosopher-king"],1,"Philosopher = lover of wisdom (Plato)."],
+[9,"Aquinas was mainly inspired by…",["Plato","Aristotle","Augustine only","Rahner"],1,"Thomistic = Aristotelian."],
+[9,"Natural law, according to Aquinas, is…",["Laws from the mouth of Jesus","The law of the natural world, observable by the senses","Civil law","Canon law"],1,"Divine law comes from Jesus."],
+[9,"For Aquinas, to be reasonable is to be…",["Obedient","Free (and so human)","Skeptical","Detached"],1,"Free people are compassionate, loving, merciful."],
+[9,"Aristotle described God as…",["Existence itself","The Unmoved Mover, indifferent to creation","The Logos","A Trinity"],1,"Aquinas: God's essence is existence."],
+[9,"Aquinas said God's true essence is…",["Love","Existence","Justice","Thought"],1,"God communicates existence to creation."],
+[9,"For Aquinas, the soul is the ___ of humanity and the body is the ___.",["Matter; form","Form; matter","Cause; effect","Substance; quality"],1,"Soul = form; body = matter."],
+[9,"Aquinas: human freedom is understood as the…",["Final judgment","Next moment","Original state","Afterlife"],1,"Bound by past decisions, free for the next moment."],
+[9,"\"Encounter God in all things\" is the…",["Thomistic principle","Ignatian principle","Augustinian principle","Pelagian principle"],1,"Ignatius of Loyola."],
+[9,"Angels, per class, make…",["Daily choices","One decision: for God or not","No decisions","Decisions only through grace"],1,"One decision."],
+[9,"Aquinas says we know ___ first.",["Universals","Concrete things (via the senses)","God","Forms"],1,"Concrete before universal; humans are matter and spirit."],
+[10,"For Augustine, original sin…",["Doesn't exist","Wounds human nature so we can't reach God on our own","Only affects Adam","Is erased by good works"],1,"Born with a sinful nature from Adam and Eve."],
+[10,"Grace is…",["Earned by good works","God's unmerited, free gift that heals human nature","A Church tax","Only for priests"],1,"Not dependent on merit."],
+[10,"Grace that goes BEFORE human action, making the soul capable of choosing good, is…",["Cooperating grace","Prevenient grace","Perfect grace","Sanctifying merit"],1,"Prevenient (\"prevention\" in notes)."],
+[10,"The final perfection of the soul in union with God is…",["Prevenient grace","Cooperating grace","Perfect(ing) grace","Natural law"],2,"Perfect grace."],
+[10,"For Augustine, freedom is…",["The ability to choose anything","The ability to choose what is good once healed by grace","Freedom from God","Political liberty"],1,"Key concept."],
+[10,"Sola gratia (\"grace alone\") is associated with…",["Aquinas and Aristotle","Luther and Calvin","Rahner and JPII","Pelagius"],1,"Protestant Reformation."],
+[10,"The Catholic view says grace is administered through…",["Good works","The sacraments","Predestination alone","Philosophy"],1,"Plus human cooperation."],
+[10,"Doctrines are \"apologetic\" because they…",["Apologize for sins","Were developed to counter heresy","Are optional","Come from Plato"],1,"Defense of the faith."],
+[10,"Heresy is…",["Any sin","Refusal to accept one or more required truths of the faith","Belonging to another religion","Doubt"],1,"Aquinas: from human weakness/misunderstanding."],
+[10,"Denying the divinity of Christ (Jesus as \"super-human\") is…",["Arianism","Docetism","Pelagianism","Donatism"],0,"Arius."],
+[10,"Denying original sin and claiming salvation by human effort is…",["Gnosticism","Pelagianism","Nestorianism","Manichaeism"],1,"Augustine's opponent."],
+[10,"Rejecting sacraments performed by sinful clergy is…",["Donatism","Arianism","Apollinarianism","Docetism"],0,"Church: the sacrament is God's work."],
+[10,"Salvation through secret knowledge is…",["Gnosticism","Manichaeism","Pelagianism","Arianism"],0,"Gnosis = knowledge."],
+[10,"Christ as two persons, one human and one divine, is…",["Nestorianism","Apollinarianism","Arianism","Docetism"],0,"Nestorius."],
+[10,"Denying Christ had a human mind and will is…",["Apollinarianism","Nestorianism","Donatism","Gnosticism"],0,"Apollinaris."],
+[10,"The light-vs-darkness heresy (\"Star Wars\") is…",["Manichaeism","Gnosticism","Docetism","Pelagianism"],0,"3rd century."],
+[10,"The belief that Jesus didn't really die / only seemed human is…",["Docetism","Arianism","Donatism","Nestorianism"],0,"From Greek dokein, \"to seem.\""]
+];
+
+// ===== FREE RESPONSE =====  {u, type, q, pts:[[label,[keywords]]], model}
+const FR = [
+{u:6,type:"short",q:"What are Rites?",pts:[["Liturgical traditions",["liturg","tradition"]],["Evolved through church history",["evolv","history","develop"]],["Based on culture / geography / people",["culture","geograph","people"]],["In communion with Rome / part of Catholic Church",["rome","communion","union"]],["East vs. West (Latin + Eastern), ~24",["latin","eastern","east","24","west"]]],
+ model:"Rites are the liturgical traditions of the Catholic Church. They evolved through church history based on culture, history, geography and people. All Rites are part of the one Catholic Church because they are in communion with Rome. Historically they come from the Western (Latin/Roman Rite) and Eastern (Eastern Rites) parts of the Roman Empire. Today there are about 24: one Latin Rite (~92% of Catholics) and about 23 Eastern Rites, such as the Ukrainian Catholic Church."},
+{u:1,type:"short",q:"What is the difference between Chronos and Kairos?",pts:[["Chronos = measured/chronological time",["measur","chronolog","clock"]],["Chronos moments pass and never return",["pass","never","again","return"]],["Kairos = God's time",["god"]],["Kairos not measurable / moments last",["not measur","unmeasur","last","immeasur"]],["Example (friends, loved one who died)",["friend","died","dead","loved one","example"]]],
+ model:"Chronos is chronological, measured time: every moment passes and never comes back (\"you will never have this day again\"). Jesus lived in chronos. Kairos is God's time: it can't be measured, moments last, and there is no death in it. For example, two friends pick up right where they left off after a year, or someone still feels connected to a loved one who died (faith). God, heaven and hell exist in kairos."},
+{u:3,type:"short",q:"Define faith, belief, and religion, and explain how they relate.",pts:[["Faith = indescribable encounter with the divine",["encounter","indescrib","unexplain"]],["Belief = language/articulation of the encounter",["language","articulat","express"]],["Religion = organization of belief / community",["organiz","communit","rules","doctrine"]],["Example (dating/marriage or food)",["dating","marr","food","eat"]],["No crisis of faith, only of belief/religion",["crisis"]]],
+ model:"Faith is an indescribable encounter with the divine, initiated by God: intimate, personal, unexplainable. Belief is the language we apply to that encounter, its organization and articulation through words, expressions and imagination. Religion is the organization of shared belief: communities, dogmas, doctrines, rules and ministries. Example: meeting someone and feeling something you can't explain (faith), dating and setting boundaries (belief), marrying and starting a family (religion). Because faith is something that happens to you, there can never be a crisis of faith, only a crisis of belief or religion, caused by miscommunication."},
+{u:3,type:"short",q:"What is Revelation as Divine Self-Communication?",pts:[["God revealing himself for our salvation",["salvation","reveal"]],["Karl Rahner",["rahner"]],["John Paul II / Vatican II",["john paul","vatican"]],["God is communicator AND communicated",["communicator","both","very self","communicated"]],["Entry of divine meaning and value into human history",["meaning","value","history"]]],
+ model:"Revelation is God revealing himself to humanity for our salvation, i.e., for relationship. Since Vatican II (1960s) it has been described as Divine Self-Communication, an idea from Karl Rahner adopted by Pope John Paul II. God communicates God's very self, so God is both the communicator and what is being communicated. Revelation is the entry of divine meaning and value into human history: meaning that lies beyond what humans could grasp on their own. It comes through Creation (the natural world), Incarnation (Jesus, carried on by the Church) and Inspiration (Scripture)."},
+{u:6,type:"short",q:"What are the chief \"mysteries\" of Christianity, and what is the difference between a puzzle and a mystery?",pts:[["Puzzle solved / mystery lived",["solved","lived","live"]],["Trinity",["trinity"]],["Incarnation",["incarnat"]],["Death & Resurrection",["death","resurrect"]],["Apostles' / Nicene Creed",["creed","apostle","nicene"]]],
+ model:"\"A puzzle is meant to be solved; a mystery is meant to be lived\": a mystery is understood only through experience, and to understand these mysteries you must understand your own life. The chief mysteries shared by mainstream Christian denominations are Unity (one faith), the Trinity (Father, Son, Holy Spirit), the Incarnation (Jesus as the second Person of the Trinity), the Death of Jesus, the Resurrection, and Salvation in Jesus Christ. They are articulated in the Apostles' Creed (and the Nicene Creed). A group that doesn't accept them isn't considered Christian."},
+{u:8,type:"short",q:"Explain Aristotle's Four Causes using an example.",pts:[["Material cause (matter)",["material","matter","copper"]],["Efficient cause (agent/maker)",["efficient","agent","worker","maker"]],["Formal cause (form/appearance)",["formal","form","look"]],["Final cause (purpose)",["final","purpose","stands for"]],["Uses an example",["statue","liberty","example","table"]]],
+ model:"Aristotle asked why something exists and answered with four causes. Statue of Liberty: the material cause is what it's made of (copper, iron); the efficient cause is the agent that made it (the construction workers); the formal cause is its form, what it looks like; the final cause is its purpose, what it stands for (freedom, the torch)."},
+{u:8,type:"short",q:"Contrast Plato's and Aristotle's epistemology.",pts:[["Epistemology = theory of knowledge",["theory of knowledge","how we know","how you know","knowledge"]],["Plato = a priori (before experience)",["a priori","before"]],["Aristotle = a posteriori (after experience)",["posteriori","after"]],["Plato: Forms / senses lie / remembering",["form","senses","forgot","cave","remember"]],["Aristotle: learn through experience/senses",["experienc","observ"]]],
+ model:"Epistemology is the theory of knowledge: how we come to know something. Plato's epistemology is a priori (\"before\" experience): true knowledge is of the perfect Forms, which are already implicit in the soul but forgotten. The senses lie (the Allegory of the Cave), so education is remembering. Aristotle's epistemology is a posteriori (\"after\" experience): knowledge comes through experiencing and observing the world. Aquinas follows Aristotle: we know concrete things through the senses before universals."},
+{u:10,type:"short",q:"Describe the three types of grace in Augustine's thought.",pts:[["Prevenient grace goes before action",["prevenient","prevention","before"]],["Cooperating grace: we cooperate with God",["cooperat"]],["Perfect grace: final union with God",["perfect","union","final"]],["Grace = unmerited free gift",["unmerit","free gift","gift","merit"]],["Grace restores the will",["will","restor","heal"]]],
+ model:"For Augustine, grace is God's unmerited, free gift that heals and restores a human nature wounded by original sin, and it restores the free will. Prevenient grace goes before any human action, making the soul capable of choosing good. Cooperating grace follows: humans cooperate with God's grace, choosing to act according to the divine will. Perfect(ing) grace is the final perfection of the soul in union with God. Without grace, humans can do no good action that leads to salvation."},
+{u:10,type:"short",q:"Name and define at least five heresies.",pts:[["Arianism: denies Christ's divinity",["arian"]],["Pelagianism: denies original sin / effort",["pelag"]],["Donatism: sinful clergy sacraments",["donat"]],["Gnosticism: salvation by knowledge",["gnost"]],["Nestorianism / Docetism / Apollinarianism / Manichaeism",["nestor","docet","apollin","manich"]]],
+ model:"Arianism denies the divinity of Christ (Jesus as a \"super-human,\" not God). Apollinarianism denies that Christ had a human mind and will. Docetism says Jesus didn't really die / only seemed human. Donatism rejects sacraments celebrated by sinful or lapsed clergy (the Church answers that the sacrament is God's work, not the priest's). Gnosticism says salvation comes through secret knowledge. Manichaeism (3rd c.) is a light-vs-darkness dualism. Nestorianism treats Christ as two persons, one human and one divine. Pelagianism denies original sin and says salvation comes through human effort. Doctrines are \"apologetic\": they developed to counter these heresies."},
+{u:9,type:"short",q:"Compare Aristotle's and Aquinas's understandings of God.",pts:[["Aristotle: Unmoved Mover",["unmoved"]],["Aristotle: indifferent to creation",["indifferen"]],["Aquinas: God's essence is existence",["existence","essence"]],["Aquinas: God connected to creation / communicates existence",["connect","communicat","creation"]]],
+ model:"For Aristotle, God is the Unmoved Mover: indifferent to creation and contemplating only itself. Aquinas adapted Aristotle but taught that God's true essence is existence itself. God communicates existence to creation, and creation really receives the act of existence from God, so Aquinas's God (the Prime Mover) is genuinely connected to and cares for creation."},
+{u:5,type:"essay",q:"ESSAY: Explain the relationship between Christianity, Catholicism, Protestantism and Orthodoxy. How and why did these divisions arise?",pts:[["Christianity = the faith; Catholicism = denomination",["denomination","umbrella","faith"]],["1054 East–West Schism (Orthodox)",["1054","schism","orthodox"]],["Filioque / Holy Spirit / political causes",["filioque","holy spirit","political"]],["Reformation 1500s (Lutheran, Anglican, Reformed, Free Church)",["reformation","1500","luther","anglican"]],["Reasons: historical, theological, political, cultural",["historical","theolog","cultur"]],["Protestant peaceful divide vs. Catholic staying together",["peaceful","divide","messy","together"]],["Rome/union, sola gratia or sacraments, \"others\" not Christian",["rome","sola","sacrament","mormon","jehovah","baptism"]]],
+ model:"Christianity is the faith, the larger category, and Catholicism is one denomination within it. Early Christianity first split in the East–West Schism of 1054 into the Roman Catholic Church (West) and the Eastern Orthodox Church (East). The causes were largely political, but also theological, especially the Filioque, the dispute over whether the Holy Spirit proceeds from the Father \"and the Son.\" The Orthodox are not in union with Rome. Then the Protestant Reformation of the 1500s in Europe broke from Roman Catholicism and produced the Lutherans, Anglicans, Free Church and Reformed traditions. One theological flashpoint was grace: Luther and Calvin taught sola gratia (grace alone), while Catholics teach that grace comes through the sacraments with human cooperation. The class named four reasons for distinctions: historical, theological, political and cultural. Catholics and Protestants head the same direction but get there differently. Protestants divide peacefully when they disagree, which is why American Protestantism has so many independent churches, while Catholics stay together, \"messy, crazy, dysfunctional.\" Being Catholic means one profession of faith (two creeds), one celebration of seven sacraments, and unity with Rome, lived through about 24 Rites. Finally, groups are judged Christian by their understanding of Baptism and the Trinity: Mormons and Jehovah's Witnesses (Christology) and the Salvation Army (no baptism) are not considered Christian in America."},
+{u:3,type:"essay",q:"ESSAY: What is Revelation? Explain how God reveals himself and why Revelation is described as Divine Self-Communication.",pts:[["Definition: God revealing himself for salvation/relationship",["salvation","relationship"]],["Creation → natural world/science",["creation","natural","science"]],["Incarnation → Jesus → Church/Tradition",["incarnat","jesus","church","tradition"]],["Inspiration → Scripture/Bible",["inspiration","scripture","bible"]],["DSC: Rahner, JPII, Vatican II",["rahner","john paul","vatican"]],["Communicator and communicated; divine meaning & value",["communicat","meaning","value"]],["Jesus = final and complete revelation; faith freely accepts it",["final","complete","freely","faith"]]],
+ model:"Revelation is God revealing himself to humanity for our salvation; ultimately it is about relationship, since to be human is to be in relationship. God reveals himself in three ways. Through Creation: the natural, observable world that science studies. Through the Incarnation: Jesus of Nazareth, whose presence continues in the Catholic Church and its Tradition. Through Inspiration: Scripture, the Bible. All three meet in \"you and me.\" Since Vatican II in the 1960s, revelation has been described as Divine Self-Communication, an idea from Karl Rahner adopted by Pope John Paul II. God doesn't just send information; God communicates God's very self, so God is both the communicator and what is communicated. Revelation is the entry of divine meaning and value into human history, beyond what we could reach on our own. Because God already knows us, a relationship already exists when God reveals himself. For Catholics, Jesus Christ is the final and complete revelation of God; there is no new revelation, only deeper understanding. Faith is God's gift by which we freely accept this self-communication, and because a God of love can't force us to love him back, revelation is always an offering. Our encounter with it is faith; the words we use are belief; the community that organizes it is religion."},
+{u:9,type:"essay",q:"ESSAY: How did Plato and Aristotle shape Christian theology through Augustine and Aquinas?",pts:[["Christianity: Eastern religion, Western/Greek framework",["greek","western","framework"]],["Plato: Forms, cave, a priori, soul over matter",["form","cave","priori","soul"]],["Aristotle: substance/quality, potential→actual, teleology, four causes, a posteriori",["substance","potential","teleolog","posteriori","four causes"]],["Augustine = Platonist; original sin, lover of God, Logos",["augustine","original sin","logos","lover"]],["Aquinas = Aristotelian; natural law, reason = freedom",["aquinas","natural law","reason"]],["God: Unmoved Mover vs. essence is existence",["unmoved","existence"]],["Catholic applications: Eucharist, freedom to become who you're made to be, dignity",["eucharist","dignity","made to be","freedom","flourish"]]],
+ model:"Christianity is an Eastern religion with a Western framework, because Western civilization was shaped by the Greeks, who tried to order a chaotic world, valued the unchanging, and pursued the good, the beautiful and the just. Plato (429–347 BCE) taught that the perfect Forms are what is truly real and that physical things are imitations. The senses lie, as in the Allegory of the Cave. His epistemology is a priori: knowledge of the divine is implicit in every soul but forgotten, so education is remembering. His values put soul over matter, permanence over change, and the afterlife over the present. Augustine of Hippo, a North African saint, built on Plato: the Christian is a \"lover of God\" as the philosopher is a lover of wisdom, Christ is the universal Logos, and humanity shares Adam's original sin, so God's grace is needed. For Catholics, God is the perfect Form and we are imitations who participate in that perfection. Aristotle's epistemology is a posteriori, through experience. He distinguished unchanging substance from changeable qualities (used to explain the Eucharist), saw all things moving from potential to actual (teleology), and named four causes. Aquinas built on Aristotle: natural law can be observed by the senses, to be reasonable is to be free and human (compassionate, loving, merciful), and teleology gives a new basis for human dignity. Where Aristotle's God was an indifferent Unmoved Mover, Aquinas taught that God's essence is existence, shared with and connected to creation. From this comes the Catholic idea that freedom means growing into who God made you to be, and that anything preventing a person from flourishing is sin. The Augustinian (Platonist) and Thomistic (Aristotelian) approaches remain the two main ways of doing theology."},
+{u:10,type:"essay",q:"ESSAY: Explain Augustine's teaching on original sin, grace and free will, and compare Catholic and Protestant views of grace.",pts:[["Original sin wounds human nature; inherited from Adam & Eve",["original sin","adam","wound"]],["Can't reach God alone; why bad things happen",["on their own","alone","bad things"]],["Grace = unmerited free gift that heals",["unmerit","gift","heal"]],["Three graces: prevenient, cooperating, perfect",["prevenient","prevention","cooperat","perfect"]],["Free will impaired, restored; freedom = choose good",["impair","restor","choose what is good","choose good"]],["Predestination; grace and merit",["predestin","merit"]],["Protestant sola gratia (Luther/Calvin) vs. Catholic sacraments + cooperation; Pelagius",["sola","luther","calvin","sacrament","pelag"]]],
+ model:"Augustine taught that the Fall wounded human nature through original sin: everyone is born with a sinful nature inherited from Adam and Eve, which makes it impossible to come to God on our own. It is also his way of explaining why bad things happen to good people. The remedy is grace, God's unmerited, free gift of love and divine assistance, which heals and restores human nature and lets us be our authentic selves. Without grace no human action leading to salvation is possible. Grace works in stages: prevenient grace goes before our action and makes the soul capable of choosing good; cooperating grace is our cooperation with God in acting according to his will; perfecting grace is the final perfection of the soul in union with God. Augustine doesn't deny free will, but sin impairs it: without grace the will is bound to sin, and grace restores it. So freedom is not the ability to choose anything, but the ability to choose what is good once healed. He also held to predestination and God's sovereign will, and he taught that no action earns salvation; good works are signs of God's action in the soul, not merits. This opposed Pelagianism, which denied original sin and said we can be saved by our own effort. Protestant reformers Luther and Calvin drew on Augustine for sola gratia, grace alone, and debated predestination and human agency. Catholicism agrees that grace is necessary but teaches that it is administered through the sacraments and requires human cooperation, which fits Aquinas's emphasis on freedom and on growing into who we are made to be."},
+{u:1,type:"essay",q:"ESSAY: Using the course's definition of being human, explain evil, sin, freedom, and heaven and hell.",pts:[["To be human = to be in relationship",["relationship"]],["Ignatius: evil = enemy of human nature",["ignatius","enemy","nature"]],["Sin = miss the mark; break relationship",["miss the mark","fall short","break"]],["Freedom = true to nature; free will required (addiction)",["free will","addict","true to"]],["Heaven = relationship, hell = lack of; our choice; kairos",["heaven","hell","choice","kairos"]],["Aquinas/Aristotle: flourishing, motivation, next moment",["flourish","motivation","next moment","aquinas"]],["Social sin / suicide / hope & redemption",["social","group","suicide","hope","redemption"]]],
+ model:"The whole course rests on one claim: to be human is to be in relationship, and that is how we are truly ourselves. St. Ignatius of Loyola called evil \"the enemy of human nature,\" of how God made us. So evil is whatever takes away someone's humanity and ability to be in relationship. Sin, from the Greek for \"missing the mark,\" is anything that makes us not ourselves; to sin is to break relationship. Sin can be personal (treating yourself poorly, believing you're not good enough) or social (a group whose pressure keeps a gay person from coming out). Because sin breaks relationship, freedom means acting true to our nature, and free will is required to be a person. That's why pure addiction isn't a sin (no free will), though knowingly choosing the substance is. Aquinas adds that the act is just an act and the motivation is the sin, and that we're free for the \"next moment.\" From Aristotle's teleology, Catholicism describes freedom as growing into who God made you to be, so anything preventing a person from flourishing is sin. Heaven is a reality of relationship with God, being our best selves; hell is the absence of relationship. They exist in kairos, God's time, not only after death, and they result from our choices: God doesn't condemn us, and no one can condemn another. There is always hope, an opening for relationship and redemption, because a God of love can't force us to love him back."}
+];
+
+// ===== 48-HOUR PLAN =====
+const PLAN = [
+ {day:"Tonight (Sun)", blocks:[
+   ["7:30 – 8:00 PM","Skim the Cheat Sheet once, top to bottom. Just get the map in your head."],
+   ["8:00 – 9:30 PM","Learn Units 1–3 (Evil/Time, Sin & Freedom, Faith-Belief-Religion & Revelation). Do each unit's quick check."],
+   ["9:30 – 10:00 PM","Block Blast: Units 1–3 until most cards are mastered."],
+   ["Before bed","Read the memory hooks for Units 1–3 once more. Sleep 7–8 hrs; sleep is when it sticks."]]},
+ {day:"Monday", blocks:[
+   ["Morning (1.5 hr)","Block Blast warm-up (15 min), then Learn Units 4–6 (World Religions, Christian divisions, The Catholic Church)."],
+   ["Late morning (30 min)","Multiple choice: Units 1–6, 20 questions. Re-read the lesson section for any miss."],
+   ["Afternoon (1.5 hr)","Learn Units 7–8 (Greeks & Plato, Aristotle)."],
+   ["Early evening (1.5 hr)","Learn Units 9–10 (Augustine & Aquinas, Grace & Heresies). These are the newest material, so give them full attention."],
+   ["Evening (45 min)","Block Blast: Units 7–10, then a round on All units."],
+   ["Night (45 min)","Free response: write 3 short answers (Rites, Chronos/Kairos, Grace types) without looking. Compare to the model answers."],
+   ["Before bed","Cheat Sheet pass. Sleep."]]},
+ {day:"Tuesday (test day)", blocks:[
+   ["Morning (1.5 hr)","Write 2 timed essays (20 min each): Christian divisions + Revelation. Check against the key points."],
+   ["Late morning (45 min)","Multiple choice: ALL units, 40 questions. Review every miss."],
+   ["Afternoon (1 hr)","Write 1–2 more essays (Plato/Aristotle → Augustine/Aquinas; Grace). Block Blast: one round on All units."],
+   ["1–2 hrs before test","Cheat Sheet only. No new material. Eat something, breathe."]]}
+];
+
+</script>
+<script>
+// ---------- storage ----------
+const KEY="reil228_v1";
+let S={plan:{},learned:{},box:{},missedQ:[],hist:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const unitName=id=>"Unit "+id+": "+UNITS[id-1].title;
+
+// ---------- routing ----------
+const VIEWS=["plan","learn","blast","flashcards","quiz","write","cheat"];
+function route(){let v=(location.hash||"#plan").slice(1);if(!VIEWS.includes(v))v="plan";
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===(v==="flashcards"?"blast":v)));
+  if(v==="flashcards")fcRender();window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);
+
+function updateProgress(){const n=Object.values(S.learned).filter(Boolean).length;
+  $("#progLabel").textContent=n+" of 10 units learned";$("#progBar").style.width=(n*10)+"%";}
+
+// ---------- plan ----------
+function renderPlan(){$("#planList").innerHTML=PLAN.map((d,di)=>`<div class="card day"><h3>${d.day}</h3>${d.blocks.map((b,bi)=>{const k=di+"-"+bi,on=!!S.plan[k];
+  return `<label class="blk ${on?"done":""}"><input type="checkbox" data-k="${k}" ${on?"checked":""}><span class="t">${b[0]}</span><span class="d">${b[1]}</span></label>`}).join("")}</div>`).join("");
+  $("#planList").querySelectorAll("input").forEach(i=>i.onchange=()=>{S.plan[i.dataset.k]=i.checked;save();i.closest(".blk").classList.toggle("done",i.checked);});}
+
+// ---------- learn ----------
+let curUnit=1;
+function renderUlist(){$("#ulist").innerHTML=UNITS.map(u=>`<button data-u="${u.id}" class="${u.id===curUnit?"on":""}"><span class="n">${u.id}</span><span>${u.title}<small>${u.date} · ${u.time}</small></span>${S.learned[u.id]?'<span class="ck">✓</span>':""}</button>`).join("");
+  $("#ulist").querySelectorAll("button").forEach(b=>b.onclick=()=>{curUnit=+b.dataset.u;renderUlist();renderLesson();if(innerWidth<780)$("#lesson").scrollIntoView({behavior:"smooth"});});}
+function renderLesson(){const u=UNITS[curUnit-1];
+  const checks=shuffle(MCQ.filter(q=>q[0]===u.id)).slice(0,4);
+  $("#lesson").innerHTML=`<span class="pill">Unit ${u.id} · ${u.date}</span><h2 style="margin-top:8px">${u.title}</h2>
+  <div class="big">💡 ${u.big}</div>
+  ${u.sections.map(s=>`<div class="sec"><h3>${s.h}</h3><ul>${s.p.map(p=>`<li>${p}</li>`).join("")}</ul></div>`).join("")}
+  <div class="hook"><b>🧠 Memory hook:</b> ${u.hook}</div>
+  <h3>Quick check</h3><div id="lcheck">${checks.map((q,i)=>mcqHTML(q,"lc"+i)).join("")}</div>
+  <div class="row" style="margin-top:16px">
+    <button class="btn ${S.learned[u.id]?"":"primary"}" id="markL">${S.learned[u.id]?"✓ Learned (click to undo)":"Mark unit as learned"}</button>
+    ${u.id<10?`<button class="btn" id="nextL">Next unit →</button>`:`<a class="btn" href="#flashcards" style="text-decoration:none">On to flashcards →</a>`}
+  </div>`;
+  bindMCQ($("#lcheck"));
+  $("#markL").onclick=()=>{S.learned[u.id]=!S.learned[u.id];save();updateProgress();renderUlist();renderLesson();};
+  const n=$("#nextL");if(n)n.onclick=()=>{curUnit++;renderUlist();renderLesson();$("#lesson").scrollIntoView({behavior:"smooth"});};}
+function mcqHTML(q,id){const order=shuffle([0,1,2,3]);
+  return `<div class="qc" data-a="${q[3]}"><div class="q">${esc(q[1])}</div><div class="opts">${order.map(o=>`<button class="opt" data-o="${o}">${esc(q[2][o])}</button>`).join("")}</div><div class="why" style="display:none">${esc(q[4])}</div></div>`;}
+function bindMCQ(root,cb){root.querySelectorAll(".qc").forEach(qc=>{const a=+qc.dataset.a;
+  qc.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===a;
+    qc.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.o===a)x.classList.add("right");});
+    if(!ok)b.classList.add("wrong");const w=qc.querySelector(".why");w.style.display="block";w.innerHTML=(ok?"✅ <b>Correct.</b> ":"❌ <b>Not quite.</b> ")+w.innerHTML;
+    if(cb)cb(ok);});});}
+
+// ---------- flashcards ----------
+let deck=[],fi=0;
+function unitOptions(sel,allLabel){sel.innerHTML=`<option value="0">${allLabel}</option><option value="1-6">Units 1–6 (before last exam)</option><option value="7-10">Units 7–10 (newest material)</option>`+UNITS.map(u=>`<option value="${u.id}">${unitName(u.id)}</option>`).join("");}
+function inUnit(u,v){if(v==="0")return true;if(v==="1-6")return u<=6;if(v==="7-10")return u>=7;return u===+v;}
+function buildDeck(){const v=$("#fcUnit").value,m=$("#fcMode").value;
+  deck=CARDS.map((c,i)=>({c,i})).filter(x=>inUnit(x.c[0],v)).filter(x=>{const b=S.box[x.i]||0;return m==="all"?true:m==="missed"?b<0:b<2;});
+  fi=0;}
+function fcRender(){const total=CARDS.filter(c=>inUnit(c[0],$("#fcUnit").value)).length;
+  const mastered=CARDS.map((c,i)=>i).filter(i=>inUnit(CARDS[i][0],$("#fcUnit").value)&&(S.box[i]||0)>=2).length;
+  const missed=CARDS.map((c,i)=>i).filter(i=>inUnit(CARDS[i][0],$("#fcUnit").value)&&(S.box[i]||0)<0).length;
+  $("#fcStats").innerHTML=`<span>In this set: <b>${total}</b></span><span>Mastered: <b>${mastered}</b></span><span>Missed pile: <b>${missed}</b></span><span>Left in deck: <b>${Math.max(0,deck.length-fi)}</b></span>`;
+  $("#fc").classList.remove("flip");
+  if(fi>=deck.length){$("#fcTag").textContent="";$("#fcFront").innerHTML=deck.length?"🎉 Deck done!":"Nothing here 🎉";
+    $("#fcBack").innerHTML="Switch to <b>All cards</b> or another unit, or hit Shuffle to go again.";$("#fcBtns").style.visibility="hidden";return;}
+  $("#fcBtns").style.visibility="visible";const c=deck[fi].c;
+  $("#fcTag").textContent=unitName(c[0]);$("#fcFront").textContent=c[1];$("#fcBack").textContent=c[2];}
+function fcMark(ok){if(fi>=deck.length)return;const i=deck[fi].i;let b=S.box[i]||0;
+  if(ok){b=b<0?1:b+1;}else{b=-1;deck.push(deck[fi]);}
+  S.box[i]=b;save();fi++;fcRender();}
+$("#fc").onclick=()=>$("#fc").classList.toggle("flip");
+$("#fcAgain").onclick=()=>fcMark(false);$("#fcGot").onclick=()=>fcMark(true);
+$("#fcShuffle").onclick=()=>{buildDeck();deck=shuffle(deck);fcRender();};
+$("#fcReset").onclick=function(){if(this.dataset.c){S.box={};save();buildDeck();fcRender();this.textContent="Reset progress";delete this.dataset.c;}else{this.dataset.c=1;this.textContent="Click again to confirm";setTimeout(()=>{this.textContent="Reset progress";delete this.dataset.c;},3000);}};
+["fcUnit","fcMode"].forEach(id=>$("#"+id).onchange=()=>{buildDeck();deck=shuffle(deck);fcRender();});
+document.addEventListener("keydown",e=>{if(!$("#v-flashcards").classList.contains("on"))return;
+  if(e.code==="Space"){e.preventDefault();$("#fc").classList.toggle("flip");}if(e.key==="1")fcMark(false);if(e.key==="2")fcMark(true);});
+
+// ---------- quiz ----------
+let qs=[],qi=0,qscore=0,qmiss=[];
+function histText(){if(!S.hist.length)return "No quizzes taken yet.";
+  return "Recent scores: "+S.hist.slice(-5).map(h=>`${h.s}/${h.t} (${h.l})`).join(" · ");}
+function startQuiz(list,label){qs=list;qi=0;qscore=0;qmiss=[];$("#quizRun").style.display="block";$("#quizRun").dataset.l=label;showQ();$("#quizRun").scrollIntoView({behavior:"smooth"});}
+function showQ(){const r=$("#quizRun");
+  if(qi>=qs.length){const pct=Math.round(qscore/qs.length*100);
+    S.hist.push({s:qscore,t:qs.length,l:r.dataset.l});S.missedQ=[...new Set(qmiss)];save();$("#qHist").textContent=histText();
+    r.innerHTML=`<div style="text-align:center"><div class="score-big">${qscore} / ${qs.length}</div><p>${pct>=90?"Excellent. You're ready on this material.":pct>=75?"Solid. Review the misses below.":"Go back to <i>Learn</i> for the units you missed, then retry."}</p></div>
+    ${qmiss.length?`<h3>Review your misses</h3>`+qmiss.map(i=>{const q=MCQ[i];return `<div class="qc"><div class="q">${esc(q[1])}</div><div>✅ <b>${esc(q[2][q[3]])}</b>: ${esc(q[4])}</div><div class="muted" style="font-size:.82rem">${unitName(q[0])}</div></div>`}).join(""):""}
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn primary" id="qAgain">New quiz</button>${qmiss.length?'<button class="btn" id="qRetry">Retry misses</button>':""}</div>`;
+    $("#qAgain").onclick=()=>$("#qStart").click();const rt=$("#qRetry");if(rt)rt.onclick=()=>$("#qMissed").click();return;}
+  const idx=qs[qi],q=MCQ[idx];
+  r.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="pill">${unitName(q[0])}</span><span class="muted">Question ${qi+1} of ${qs.length} · Score ${qscore}</span></div><div id="qhold">${mcqHTML(q)}</div><div class="row" style="justify-content:flex-end"><button class="btn primary" id="qNext" style="display:none">Next →</button></div>`;
+  bindMCQ($("#qhold"),ok=>{if(ok)qscore++;else qmiss.push(idx);$("#qNext").style.display="inline-block";});
+  $("#qNext").onclick=()=>{qi++;showQ();};}
+$("#qStart").onclick=()=>{const v=$("#qUnit").value,n=+$("#qCount").value;
+  const pool=MCQ.map((q,i)=>i).filter(i=>inUnit(MCQ[i][0],v));startQuiz(shuffle(pool).slice(0,n),$("#qUnit").selectedOptions[0].text.replace(/^Unit (\d+):.*/,"U$1"));};
+$("#qMissed").onclick=()=>{if(!S.missedQ.length){$("#qHist").textContent="No saved misses yet. Take a quiz first. "+histText();return;}startQuiz(shuffle(S.missedQ),"misses");};
+
+// ---------- free response ----------
+function renderFRPick(){$("#frPick").innerHTML=FR.map((f,i)=>`<option value="${i}">${f.type==="essay"?"📝 ":"✏️ "}${esc(f.q)}</option>`).join("");$("#frPick").onchange=renderFR;renderFR();}
+function renderFR(){const i=+$("#frPick").value,f=FR[i];let draft="";try{draft=localStorage.getItem(KEY+"_fr"+i)||"";}catch(e){}
+  $("#frBox").innerHTML=`<div class="row" style="margin-bottom:8px"><span class="pill">${f.type==="essay"?"Essay: aim for 2–3 solid paragraphs (≈20 min)":"Short answer: 3–6 sentences"}</span><span class="pill">${unitName(f.u)}</span></div>
+  <h3>${esc(f.q)}</h3><textarea id="frText" placeholder="Write your answer here…">${esc(draft)}</textarea>
+  <div class="row" style="margin-top:10px"><button class="btn primary" id="frCheck">Check my answer</button><button class="btn" id="frShow">Just show the model answer</button><span class="muted" id="frWc" style="font-size:.85rem"></span></div><div id="frOut" style="margin-top:16px"></div>`;
+  const t=$("#frText"),wc=()=>$("#frWc").textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words";wc();
+  t.oninput=()=>{wc();try{localStorage.setItem(KEY+"_fr"+i,t.value);}catch(e){}};
+  $("#frCheck").onclick=()=>{const txt=t.value.toLowerCase();if(txt.trim().length<20){$("#frOut").innerHTML='<p class="muted">Write a bit more first. Even rough notes count.</p>';return;}
+    const res=f.pts.map(p=>({l:p[0],hit:p[1].some(k=>txt.includes(k))}));const n=res.filter(r=>r.hit).length;
+    $("#frOut").innerHTML=`<div class="score-big">${n} / ${res.length} <span style="font-size:1rem" class="muted">key points</span></div>
+    <ul class="rubric">${res.map(r=>`<li class="${r.hit?"hit":"miss"}">${r.hit?"✅":"⬜"} ${esc(r.l)}</li>`).join("")}</ul>
+    <p class="muted" style="font-size:.85rem">Keyword matching is a guide, not a grade. If you explained a point in different words, give yourself credit. For essays, the professor rewards more detail and examples.</p>
+    <h3>Model answer</h3><div class="model">${esc(f.model)}</div>`;};
+  $("#frShow").onclick=()=>{$("#frOut").innerHTML=`<h3>Model answer</h3><div class="model">${esc(f.model)}</div><h3 style="margin-top:14px">Key points to hit</h3><ul>${f.pts.map(p=>`<li>${esc(p[0])}</li>`).join("")}</ul>`;};}
+
+// ---------- init ----------
+unitOptions($("#fcUnit"),"All units");unitOptions($("#qUnit"),"All units");
+renderPlan();renderUlist();renderLesson();buildDeck();deck=shuffle(deck);renderFRPick();updateProgress();
+$("#qHist").textContent=histText();
+
+// ===================== BLOCK BLAST =====================
+(function(){
+const N=8;
+const COLORS=["#e8574f","#f5a33b","#f2cf3a","#4fc06f","#3fa0e6","#8b67e0","#e66bb2","#2ec4b6"];
+const JUNK="#857c72";
+// shapes as [r,c] lists, with weights
+const SHAPES=[
+ [[[0,0]],3],
+ [[[0,0],[0,1]],4],[[[0,0],[1,0]],4],
+ [[[0,0],[0,1],[0,2]],4],[[[0,0],[1,0],[2,0]],4],
+ [[[0,0],[0,1],[0,2],[0,3]],3],[[[0,0],[1,0],[2,0],[3,0]],3],
+ [[[0,0],[0,1],[0,2],[0,3],[0,4]],1],[[[0,0],[1,0],[2,0],[3,0],[4,0]],1],
+ [[[0,0],[0,1],[1,0],[1,1]],5],
+ [[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],1],
+ [[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],2],[[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]],2],
+ [[[0,0],[1,0],[1,1]],3],[[[0,1],[1,0],[1,1]],3],[[[0,0],[0,1],[1,0]],3],[[[0,0],[0,1],[1,1]],3],
+ [[[0,0],[1,0],[2,0],[2,1]],2],[[[0,1],[1,1],[2,1],[2,0]],2],[[[0,0],[0,1],[1,0],[2,0]],2],[[[0,0],[0,1],[1,1],[2,1]],2],
+ [[[0,0],[0,1],[0,2],[1,0]],2],[[[0,0],[0,1],[0,2],[1,2]],2],[[[0,0],[1,0],[1,1],[1,2]],2],[[[0,2],[1,0],[1,1],[1,2]],2],
+ [[[0,0],[0,1],[0,2],[1,1]],2],[[[0,1],[1,0],[1,1],[1,2]],2],[[[0,0],[1,0],[1,1],[2,0]],2],[[[0,1],[1,0],[1,1],[2,1]],2],
+ [[[0,0],[0,1],[1,1],[1,2]],2],[[[0,1],[0,2],[1,0],[1,1]],2],[[[0,0],[1,0],[1,1],[2,1]],2],[[[0,1],[1,0],[1,1],[2,0]],2],
+ [[[0,0],[1,0],[2,0],[2,1],[2,2]],1],[[[0,0],[0,1],[0,2],[1,0],[2,0]],1]
+];
+const WSUM=SHAPES.reduce((a,s)=>a+s[1],0);
+function randShape(){let r=Math.random()*WSUM;for(const s of SHAPES){r-=s[1];if(r<=0)return s[0];}return SHAPES[0][0];}
+function newPiece(){const cells=randShape();return{cells,h:Math.max(...cells.map(c=>c[0]))+1,w:Math.max(...cells.map(c=>c[1]))+1,color:COLORS[Math.floor(Math.random()*COLORS.length)]};}
+
+// ---- state ----
+if(!S.bb)S.bb={best:0,m:{}};          // m[cardIndex] = correct count
+let board,tray,score,streak,combo,qNum,retry,cur,answered,over,sel,lastCard,runRight,runTotal;
+const el=id=>document.getElementById(id);
+
+function reset(){board=Array.from({length:N},()=>Array(N).fill(null));tray=[];score=0;streak=0;combo=0;qNum=0;retry=[];over=false;sel=-1;lastCard=-1;runRight=0;runTotal=0;
+  el("bbOver").style.display="none";buildBoard();renderBoard();renderTray();hud();nextQ();}
+
+// ---- deck / questions ----
+function pool(){const v=el("bbUnit").value;return CARDS.map((c,i)=>i).filter(i=>inUnit(CARDS[i][0],v));}
+function mastered(i){return (S.bb.m[i]||0)>=2;}
+function pickCard(){const due=retry.findIndex(r=>r.due<=qNum&&r.i!==lastCard);
+  if(due>=0)return retry.splice(due,1)[0].i;
+  const p=pool();let cand=p.filter(i=>!mastered(i)&&i!==lastCard&&!retry.some(r=>r.i===i));
+  if(!cand.length)cand=p.filter(i=>i!==lastCard);if(!cand.length)cand=p;
+  return cand[Math.floor(Math.random()*cand.length)];}
+function makeQ(i){const c=CARDS[i];const rev=c[2].length<95&&Math.random()<.3;
+  const side=rev?1:2,promptSide=rev?2:1;
+  let same=shuffle(CARDS.map((x,j)=>j).filter(j=>j!==i&&CARDS[j][0]===c[0]));
+  let other=shuffle(CARDS.map((x,j)=>j).filter(j=>j!==i&&CARDS[j][0]!==c[0]));
+  const seen=new Set([c[side]]),dis=[];
+  for(const j of same.concat(other)){if(dis.length>=3)break;const t=CARDS[j][side];if(!seen.has(t)){seen.add(t);dis.push(t);}}
+  const opts=shuffle([c[side],...dis]);
+  return{i,rev,prompt:c[promptSide],opts,ans:opts.indexOf(c[side]),unit:c[0]};}
+
+function nextQ(){if(over)return;
+  if(tray.length>=3){el("bbQ").innerHTML=`<span class="pill">Tray full</span><div class="pr">Place a block to unlock your next question.</div><p class="muted">You can hold up to 3 blocks. Drop one on the board to keep going.</p>`;cur=null;return;}
+  const i=pickCard();lastCard=i;cur=makeQ(i);answered=false;qNum++;
+  el("bbQ").innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">${unitName(cur.unit)}</span><span class="muted" style="font-size:.8rem">${cur.rev?"Which term matches?":"Pick the match"}</span></div>
+   <div class="pr">${esc(cur.prompt)}</div>
+   <div class="opts">${cur.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span> ${esc(o)}</button>`).join("")}</div><div id="bbFb"></div>`;
+  el("bbQ").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));}
+
+function answer(k){if(!cur||answered||over)return;answered=true;runTotal++;
+  const ok=k===cur.ans,btns=el("bbQ").querySelectorAll(".opt");
+  btns.forEach(b=>{b.disabled=true;if(+b.dataset.k===cur.ans)b.classList.add("right");});
+  if(ok){runRight++;streak++;S.bb.m[cur.i]=(S.bb.m[cur.i]||0)+1;save();
+    const p=newPiece();tray.push(p);renderTray(true);
+    el("bbFb").innerHTML=`<div class="fb ok">✅ <b>Correct!</b> ${streak>=3?`🔥 ${streak} in a row. `:""}You earned a block.</div>`;
+    hud();if(innerWidth<860)setTimeout(()=>el("bbBoard").scrollIntoView({behavior:"smooth",block:"center"}),650);const qAt=qNum;setTimeout(()=>{if(answered&&!over&&qNum===qAt)nextQ();checkOver();},900);
+  }else{btns[k].classList.add("wrong");streak=0;S.bb.m[cur.i]=0;save();retry.push({i:cur.i,due:qNum+3});
+    const c=CARDS[cur.i];
+    el("bbFb").innerHTML=`<div class="fb no">❌ <b>Not quite.</b> A junk block dropped.<br><b>${esc(c[1])}</b> → ${esc(c[2])}<br><span class="muted" style="font-size:.82rem">This card will come back in a few questions.</span></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn primary" id="bbNext">Next question →</button></div>`;
+    el("bbNext").onclick=()=>{nextQ();};
+    dropJunk();hud();checkOver();}
+}
+document.addEventListener("keydown",e=>{if(!el("v-blast").classList.contains("on"))return;
+  if(["1","2","3","4"].includes(e.key)&&cur&&!answered)answer(+e.key-1);
+  else if(e.key==="Enter"&&el("bbNext"))el("bbNext").click();});
+
+// ---- board ----
+function buildBoard(){el("bbBoard").innerHTML=Array.from({length:N*N},(_,k)=>`<div class="bb-cell" data-r="${Math.floor(k/N)}" data-c="${k%N}"></div>`).join("");
+  el("bbBoard").querySelectorAll(".bb-cell").forEach(c=>c.onclick=()=>{if(sel<0)return;const p=tray[sel];
+    const r=+c.dataset.r-Math.floor((p.h-1)/2),cc=+c.dataset.c-Math.floor((p.w-1)/2);tryPlace(sel,r,cc);});
+  el("bbBoard").onmousemove=e=>{if(sel<0||drag)return;const t=e.target.closest(".bb-cell");if(!t)return;const p=tray[sel];
+    ghost(p,+t.dataset.r-Math.floor((p.h-1)/2),+t.dataset.c-Math.floor((p.w-1)/2));};
+  el("bbBoard").onmouseleave=()=>{if(!drag)ghost(null);};}
+function cellEl(r,c){return el("bbBoard").children[r*N+c];}
+function renderBoard(){for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=cellEl(r,c),v=board[r][c];e.className="bb-cell"+(v?" f":"");e.style.background=v||"";}}
+function fits(p,r,c){return p.cells.every(([dr,dc])=>{const R=r+dr,C=c+dc;return R>=0&&C>=0&&R<N&&C<N&&!board[R][C];});}
+function fitsAny(p){for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(fits(p,r,c))return true;return false;}
+function ghost(p,r,c){el("bbBoard").querySelectorAll(".ghost").forEach(e=>e.classList.remove("ghost","line"));
+  if(!p||!fits(p,r,c))return;
+  const tmp=board.map(row=>row.slice());p.cells.forEach(([dr,dc])=>tmp[r+dr][c+dc]="x");
+  const {rows,cols}=fullLines(tmp);
+  p.cells.forEach(([dr,dc])=>cellEl(r+dr,c+dc).classList.add("ghost"));
+  rows.forEach(R=>{for(let C=0;C<N;C++)cellEl(R,C).classList.add("ghost","line");});
+  cols.forEach(C=>{for(let R=0;R<N;R++)cellEl(R,C).classList.add("ghost","line");});}
+function fullLines(b){const rows=[],cols=[];for(let i=0;i<N;i++){if(b[i].every(Boolean))rows.push(i);if(b.every(row=>row[i]))cols.push(i);}return{rows,cols};}
+function mult(){return streak>=8?3:streak>=5?2:streak>=3?1.5:1;}
+
+function tryPlace(slot,r,c){const p=tray[slot];if(!p||!fits(p,r,c)||over)return false;
+  p.cells.forEach(([dr,dc])=>board[r+dr][c+dc]=p.color);
+  tray.splice(slot,1);sel=-1;ghost(null);renderBoard();
+  p.cells.forEach(([dr,dc])=>cellEl(r+dr,c+dc).classList.add("place"));
+  let gained=p.cells.length;
+  const {rows,cols}=fullLines(board),lines=rows.length+cols.length;
+  if(lines){combo++;const pts=Math.round((lines*80+(lines-1)*40)*(1+(combo-1)*0.5)*mult());gained+=pts;
+    const kill=new Set();rows.forEach(R=>{for(let C=0;C<N;C++)kill.add(R*N+C);});cols.forEach(C=>{for(let R=0;R<N;R++)kill.add(R*N+C);});
+    kill.forEach(k=>el("bbBoard").children[k].classList.add("clr"));
+    setTimeout(()=>{kill.forEach(k=>board[Math.floor(k/N)][k%N]=null);renderBoard();checkOver();},330);
+    pop((lines>1?lines+" lines! ":"Blast! ")+"+"+pts+(combo>1?` · combo x${combo}`:""));
+  }else combo=0;
+  score+=gained;renderTray();hud();
+  if(!cur)nextQ();
+  if(innerWidth<860&&cur&&!answered)setTimeout(()=>el("bbQ").scrollIntoView({behavior:"smooth",block:"start"}),450);
+  setTimeout(checkOver,lines?360:10);return true;}
+
+function dropJunk(){const empty=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!board[r][c])empty.push([r,c]);
+  if(!empty.length)return;const [r,c]=empty[Math.floor(Math.random()*empty.length)];board[r][c]=JUNK;renderBoard();cellEl(r,c).classList.add("drop");
+  const {rows,cols}=fullLines(board);if(rows.length||cols.length){rows.forEach(R=>{for(let C=0;C<N;C++)board[R][C]=null;});cols.forEach(C=>{for(let R=0;R<N;R++)board[R][C]=null;});setTimeout(renderBoard,350);}}
+
+function pop(t){const p=el("bbPop");p.textContent=t;p.classList.remove("show");void p.offsetWidth;p.classList.add("show");}
+
+function checkOver(){if(over)return;
+  const boardFull=board.every(row=>row.every(Boolean));
+  const stuck=tray.length>=3&&tray.every(p=>!fitsAny(p));
+  renderTray();
+  if(!(boardFull||stuck))return;
+  over=true;if(score>S.bb.best){S.bb.best=score;save();}
+  const m=pool().filter(mastered).length;hud();
+  el("bbOver").style.display="flex";
+  el("bbOver").innerHTML=`<h3>${boardFull?"Board full!":"No room left!"}</h3><div style="font-size:2.2rem;font-family:Fraunces,serif">${score}</div>
+   <div>${score>=S.bb.best&&score>0?"🏆 New best!":"Best: "+S.bb.best}</div>
+   <div style="opacity:.85;font-size:.9rem">${runRight}/${runTotal} answered right this round · ${m} cards mastered</div>
+   <button class="btn primary" id="bbAgain" style="margin-top:8px">Play again</button>`;
+  el("bbAgain").onclick=reset;}
+
+// ---- tray & dragging ----
+function pieceHTML(p,cls){return `<div class="${cls}" style="grid-template-columns:repeat(${p.w},auto);grid-template-rows:repeat(${p.h},auto)">`+
+  Array.from({length:p.h*p.w},(_,k)=>{const r=Math.floor(k/p.w),c=k%p.w,on=p.cells.some(x=>x[0]===r&&x[1]===c);
+   return `<div class="bb-blk" style="${on?"background:"+p.color:"visibility:hidden"}"></div>`;}).join("")+`</div>`;}
+function renderTray(fresh){const t=el("bbTray");t.innerHTML="";
+  for(let s=0;s<3;s++){const p=tray[s],d=document.createElement("div");
+    d.className="bb-slot"+(p?"":" empty")+(s===sel?" sel":"")+(p&&!fitsAny(p)?" nofit":"")+(fresh&&s===tray.length-1?" new":"");
+    if(p){d.innerHTML=pieceHTML(p,"bb-piece");d.onpointerdown=e=>startDrag(e,s);}
+    t.appendChild(d);}
+  const anyNoFit=tray.some(p=>!fitsAny(p));
+  el("bbTip").textContent=!tray.length?"Answer questions to earn blocks.":anyNoFit&&tray.length<3?"A faded block doesn't fit anywhere, so answer more to earn one that does.":"Drag a block onto the board, or tap it, then tap a square.";}
+
+let drag=null;
+function startDrag(e,s){if(over)return;e.preventDefault();const p=tray[s];
+  drag={s,p,x0:e.clientX,y0:e.clientY,moved:false,touch:e.pointerType!=="mouse",fl:null,r:null,c:null};
+  document.addEventListener("pointermove",moveDrag);document.addEventListener("pointerup",endDrag);document.addEventListener("pointercancel",endDrag);}
+function moveDrag(e){if(!drag)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;
+  const cs=el("bbBoard").children[0].getBoundingClientRect().width,gap=3,p=drag.p;
+  if(!drag.moved){drag.moved=true;sel=-1;const f=document.createElement("div");f.className="bb-float";
+    f.style.gridTemplateColumns=`repeat(${p.w},${cs}px)`;f.innerHTML=Array.from({length:p.h*p.w},(_,k)=>{const r=Math.floor(k/p.w),c=k%p.w,on=p.cells.some(x=>x[0]===r&&x[1]===c);
+      return `<div class="bb-blk" style="${on?"background:"+p.color:"visibility:hidden"}"></div>`;}).join("");
+    document.body.appendChild(f);drag.fl=f;el("bbTray").children[drag.s].style.opacity=".25";}
+  const W=p.w*(cs+gap),H=p.h*(cs+gap);
+  const left=e.clientX-W/2,top=e.clientY-H-(drag.touch?40:10);
+  drag.fl.style.left=left+"px";drag.fl.style.top=top+"px";
+  const b=cellEl(0,0).getBoundingClientRect();
+  const c=Math.round((left-b.left)/(cs+gap)),r=Math.round((top-b.top)/(cs+gap));
+  drag.r=r;drag.c=c;ghost(p,r,c);}
+function endDrag(){document.removeEventListener("pointermove",moveDrag);document.removeEventListener("pointerup",endDrag);document.removeEventListener("pointercancel",endDrag);
+  if(!drag)return;const d=drag;drag=null;
+  if(d.fl)d.fl.remove();
+  if(!d.moved){sel=sel===d.s?-1:d.s;renderTray();return;}
+  if(!(d.r!==null&&tryPlace(d.s,d.r,d.c))){ghost(null);renderTray();}}
+
+function hud(){el("bbScore").textContent=score;el("bbBest").textContent=Math.max(S.bb.best,score);el("bbStreak").textContent=streak;
+  const m=mult();el("bbMult").textContent=m>1?` ×${m}`:"";
+  const p=pool();el("bbMast").textContent=p.filter(mastered).length+"/"+p.length;}
+
+// ---- init ----
+unitOptions(el("bbUnit"),"All units");
+el("bbUnit").onchange=()=>{retry=[];if(cur&&!answered){lastCard=-1;nextQ();}hud();};
+reset();
+})();
+
+route();
+</script>
+</body>
+</html>
