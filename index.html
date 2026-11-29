@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Study Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="on">Dashboard</a>
+  <a href="catholicism.html">Catholicism (REIL 228)</a>
+  <a href="econ.html">Econ: Macro Exam 3</a>
+  <a href="biology.html">Bio 104: Exam 2</a>
+</nav>
+
+<main>
+
+  <!-- THE PROBLEM: must be YOUR three lines, word for word (the assignment says no AI for this part) -->
+  <section class="problem card">
+    <h1>The problem</h1>
+    <p><strong>Problem:</strong> [Write your problem here. Name your classes and what keeps clashing.]</p>
+    <p><strong>Evidence:</strong> [Write your evidence here: a grade, hours lost, a missed deadline, a test you crammed for.]</p>
+    <p><strong>Fixed looks like:</strong> [Write what "fixed" means here, in a way you can measure.]</p>
+  </section>
+
+  <p class="privacy-note">Everything you add below is saved only in <em>your own</em> browser on this device. Nobody else who opens this site can see it, and you can't see theirs.</p>
+
+  <section id="clashes" class="clash-banner" hidden></section>
+
+  <div class="grid">
+
+    <section class="card panel" data-list="assignments">
+      <h2>Assignments</h2>
+      <form class="add-form">
+        <input name="title" placeholder="Assignment or test" required>
+        <input name="course" placeholder="Class (e.g. Bio 104)">
+        <input name="due" type="date" required aria-label="Due date">
+        <button type="submit">Add</button>
+      </form>
+      <ul class="items"></ul>
+    </section>
+
+    <section class="card panel" data-list="today">
+      <h2>Today's tasks</h2>
+      <form class="add-form">
+        <input name="title" placeholder="Something to do today" required>
+        <button type="submit">Add</button>
+      </form>
+      <ul class="items"></ul>
+    </section>
+
+    <section class="card panel" data-list="reading">
+      <h2>Reading list</h2>
+      <form class="add-form">
+        <input name="title" placeholder="Reading, chapter, or article" required>
+        <input name="course" placeholder="Class or source">
+        <button type="submit">Add</button>
+      </form>
+      <ul class="items"></ul>
+    </section>
+
+    <section class="card panel" data-list="goals">
+      <h2>Long-term goals</h2>
+      <form class="add-form">
+        <input name="title" placeholder="A goal (e.g. B+ in Macro)" required>
+        <input name="due" type="date" aria-label="Target date">
+        <button type="submit">Add</button>
+      </form>
+      <ul class="items"></ul>
+    </section>
+
+  </div>
+
+  <section class="card">
+    <h2>My tools</h2>
+    <ul class="tool-list">
+      <li><strong>This dashboard:</strong> puts every deadline from every class in one list sorted by due date, and flags the days when two or more things are due at once.</li>
+      <li><a href="catholicism.html">Catholicism study tool (REIL 228)</a>: [one line on why it should help]</li>
+      <li><a href="econ.html">Econ study tool (Macro Exam 3)</a>: [one line on why it should help]</li>
+      <li><a href="biology.html">Biology study tool (Bio 104 Exam 2)</a>: [one line on why it should help]</li>
+    </ul>
+  </section>
+
+  <!-- DID IT WORK: write this yourself after you've used the tools and a classmate tested them -->
+  <section class="card did-it-work">
+    <h2>Did it work?</h2>
+    <p>[How I used the tools, and for how long.]</p>
+    <p>[Whether they fixed the problem, and how I know.]</p>
+    <p>[Which classmate tested it (first name), and what I changed because of it.]</p>
+    <p>[What I decided vs. what AI built.]</p>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
