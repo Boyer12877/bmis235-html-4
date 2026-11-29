@@ -11,7 +11,10 @@ function save() {
   catch (e) { /* storage blocked: items still work until the page reloads */ }
 }
 
-const data = Object.assign({ assignments: [], today: [], reading: [], goals: [], todayDate: "" }, load());
+const data = Object.assign({ assignments: [], today: [], reading: [], goals: [], todayDate: "", ratings: {}, late: [] }, load());
+// Give every item an id so the late log can find it again
+["assignments", "today", "reading", "goals"].forEach(n => data[n].forEach(it => { if (!it.id) it.id = newId(); }));
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
 // Local-date helpers (avoid time-zone shifts from new Date("YYYY-MM-DD"))
 function todayStr() {
@@ -86,7 +89,11 @@ function render() {
       box.type = "checkbox";
       box.checked = !!item.done;
       box.setAttribute("aria-label", "Mark done");
-      box.addEventListener("change", () => { item.done = box.checked; save(); render(); });
+      box.addEventListener("change", () => {
+        item.done = box.checked;
+        if (name === "assignments") logLate(item);
+        save(); render();
+      });
 
       const text = document.createElement("span");
       text.className = "text";
@@ -135,6 +142,66 @@ function render() {
     });
   });
   renderClashes();
+  renderNumbers();
+}
+
+// ---------- Measure 2: assignments turned in late ----------
+// Checking off an assignment after its due date logs it as late.
+// The log is kept separately, so deleting the assignment later doesn't erase the count.
+function logLate(item) {
+  data.late = data.late.filter(l => l.id !== item.id);
+  if (item.done && item.due && daysUntil(item.due) < 0) {
+    data.late.push({ id: item.id, title: item.title, course: item.course || "", due: item.due, doneOn: todayStr() });
+  }
+}
+
+// ---------- Measure 1: daily execution rating (1-5) ----------
+document.querySelectorAll("#rating button").forEach(b => b.addEventListener("click", () => {
+  const r = Number(b.dataset.r), t = todayStr();
+  if (data.ratings[t] === r) delete data.ratings[t]; else data.ratings[t] = r;
+  save(); renderNumbers();
+}));
+
+function renderNumbers() {
+  const t = todayStr();
+  document.querySelectorAll("#rating button").forEach(b => b.classList.toggle("on", Number(b.dataset.r) === data.ratings[t]));
+
+  const days = Object.keys(data.ratings).sort();
+  const vals = days.map(d => data.ratings[d]);
+  const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+  const last7 = days.filter(d => { const n = daysUntil(d); return n <= 0 && n > -7; }).map(d => data.ratings[d]);
+  const avg7 = last7.length ? (last7.reduce((a, b) => a + b, 0) / last7.length) : 0;
+  document.getElementById("ratingStats").textContent = vals.length
+    ? `Average ${avg.toFixed(1)} over ${vals.length} day${vals.length > 1 ? "s" : ""}` + (last7.length ? ` · last 7 days: ${avg7.toFixed(1)}` : "") + (data.ratings[t] ? "" : " · today not rated yet")
+    : "No ratings yet. Rate today at the end of the day.";
+
+  // last 14 days as small bars
+  const spark = document.getElementById("ratingSpark");
+  spark.innerHTML = "";
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const bar = document.createElement("span");
+    const r = data.ratings[key];
+    if (r) bar.style.height = (r * 20) + "%"; else bar.className = "none";
+    bar.title = prettyDate(key) + (r ? ": " + r + "/5" : ": not rated");
+    spark.appendChild(bar);
+  }
+
+  const lateN = data.late.length;
+  const num = document.getElementById("lateCount");
+  num.textContent = lateN;
+  num.classList.toggle("bad", lateN > 0);
+  const overdue = data.assignments.filter(a => !a.done && a.due && daysUntil(a.due) < 0).length;
+  document.getElementById("lateStats").textContent = "Goal: 0 for the rest of the semester." +
+    (overdue ? ` ${overdue} assignment${overdue > 1 ? "s are" : " is"} overdue right now.` : "");
+  const ul = document.getElementById("lateList");
+  ul.innerHTML = "";
+  data.late.slice(-5).reverse().forEach(l => {
+    const li = document.createElement("li");
+    li.textContent = l.title + (l.course ? " (" + l.course + ")" : "") + ", due " + prettyDate(l.due) + ", done " + prettyDate(l.doneOn);
+    ul.appendChild(li);
+  });
 }
 
 // Flag any day in the next 14 days with 2+ unfinished assignments due
@@ -168,7 +235,7 @@ document.querySelectorAll(".panel").forEach(panel => {
   form.addEventListener("submit", e => {
     e.preventDefault();
     const f = new FormData(form);
-    const item = { title: String(f.get("title") || "").trim(), done: false };
+    const item = { id: newId(), title: String(f.get("title") || "").trim(), done: false };
     if (!item.title) return;
     if (f.get("course")) item.course = String(f.get("course")).trim();
     if (f.get("due")) item.due = String(f.get("due"));

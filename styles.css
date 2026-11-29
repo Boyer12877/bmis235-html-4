@@ -65,6 +65,20 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; display: flex
 
 .reading-status { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; font-size: .8rem; padding: 2px 4px; }
 
+.measure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.measures h3 { font-size: .95rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+.rating { display: flex; gap: 6px; }
+.rating button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: 600 1.05rem system-ui, sans-serif; cursor: pointer; }
+.rating button:hover { border-color: var(--accent); }
+.rating button.on { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.stat { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+.big-num { margin: 0; font-size: 2.4rem; font-weight: 700; line-height: 1; color: var(--good); }
+.big-num.bad { color: var(--bad); }
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 44px; margin-top: 10px; }
+.spark span { flex: 1; max-width: 18px; background: var(--accent); border-radius: 3px 3px 0 0; opacity: .85; }
+.spark span.none { background: var(--line); height: 3px !important; }
+.late-list { margin: 8px 0 0; padding-left: 18px; font-size: .85rem; color: var(--muted); }
+
 .tool-list { margin: 0; padding-left: 20px; }
 .tool-list li { margin: 6px 0; }
 .tool-list a { color: var(--accent); font-weight: 600; }

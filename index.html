@@ -20,9 +20,29 @@
   <!-- THE PROBLEM: must be YOUR three lines, word for word (the assignment says no AI for this part) -->
   <section class="problem card">
     <h1>The problem</h1>
-    <p><strong>Problem:</strong> [Write your problem here. Name your classes and what keeps clashing.]</p>
-    <p><strong>Evidence:</strong> [Write your evidence here: a grade, hours lost, a missed deadline, a test you crammed for.]</p>
-    <p><strong>Fixed looks like:</strong> [Write what "fixed" means here, in a way you can measure.]</p>
+    <p>College is frantic. I always feel as though I am doing less than I should or more than I should. What if there was a way to keep track and measure that?</p>
+    <p>Often I will forget tests or assignments. For example I forgot about my first Catholicism test and ended up scoring a 68% or when I did some optional (and pretty unnecessary) assignments for my Bio class that took up valuable time. I then envisioned a centralized place that I have to manually enter my duties each day which helps with memory retention and efficiency.</p>
+    <p>Here is the fix: I write down what the essential things I need to complete for my life every day that way I know exactly what I have to do each day. No more, no less. I can measure this in a couple of ways: A daily rating 1-5 on my execution of the tasks. This could be subjective so I will take it a step further. I will keep track for the rest of the semester how many assignments I turn in late - shooting for 0</p>
+  </section>
+
+  <section class="card measures">
+    <h2>My numbers</h2>
+    <div class="measure-grid">
+      <div>
+        <h3>How well did I execute today?</h3>
+        <div class="rating" id="rating" role="group" aria-label="Rate today from 1 to 5">
+          <button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4">4</button><button data-r="5">5</button>
+        </div>
+        <p class="stat" id="ratingStats">No ratings yet.</p>
+        <div class="spark" id="ratingSpark" aria-label="Ratings for the last 14 days"></div>
+      </div>
+      <div>
+        <h3>Assignments turned in late</h3>
+        <p class="big-num" id="lateCount">0</p>
+        <p class="stat" id="lateStats">Goal: 0 for the rest of the semester.</p>
+        <ul class="late-list" id="lateList"></ul>
+      </div>
+    </div>
   </section>
 
   <p class="privacy-note">Everything you add below is saved only in <em>your own</em> browser on this device. Nobody else who opens this site can see it, and you can't see theirs.</p>
